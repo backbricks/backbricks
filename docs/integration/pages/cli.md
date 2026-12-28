@@ -7,6 +7,16 @@ Use the CLI to configure forms, upload areas, and review collections as code. Yo
 
 ## Install the preview tools
 
+Before publication, use the source build below. Once the [release candidate](https://github.com/nolliebigspin/backbricks/releases) is available on npm, install both packages from your website project and skip the source build.
+
+```sh
+npm install @backbricks/sdk@next
+npm install --save-dev backbricks@next
+npx backbricks --help
+```
+
+### Build from source
+
 The CLI and SDK are available to build from source. On a development machine with Bun and Node.js 20 or newer, run these commands from the Backbricks checkout. The [packaging script](https://github.com/nolliebigspin/backbricks/blob/main/scripts/release/package-clients.ts) creates local tarballs.
 
 ```sh

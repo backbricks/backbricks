@@ -2,30 +2,38 @@
 
 Use an HTTPS origin and Docker Compose v2. Point the hostname at this host and allow inbound TCP 80 and 443 for Caddy. The app's direct port binds to loopback. For another TLS proxy, add `--no-tls` to configuration and set `TRUSTED_PROXIES` to that proxy's exact address in the app's Compose environment.
 
-## Prepare the source preview
+## Download a release bundle
 
-The current source includes Forms, Uploads and Reviews. The published `0.1.0` image is the Forms preview.
-
-Generate the deployment settings from a development checkout with Bun, Node.js and the workspace dependencies installed. Use the CLI's [source build instructions](../../packages/cli/README.md).
+For M6 and later, download `backbricks-compose-<version>.tar.gz` and `SHA256SUMS` from the matching [GitHub release](https://github.com/nolliebigspin/backbricks/releases). Verify the archive against its entry in `SHA256SUMS`. Extract it and open a terminal in the extracted directory. Its `IMAGE` file selects the matching GHCR image. Compose pulls the pinned upstream service images for the enabled profiles.
 
 ```sh
-bun run --cwd packages/cli build
-node packages/cli/dist/backbricks.js deploy configure \
-  --public-url https://backbricks.example.com --modules forms,uploads,reviews --scan --backup
+image="$(cat IMAGE)"
+docker pull "$image"
 ```
 
-The configuration command generates private settings and refuses to replace existing files. Use `--modules forms` and omit `--scan` for a minimal install. For Uploads without ClamAV, omit `--scan` and choose an explicitly unscanned upload area. The default upload mode streams through the app to private Garage. For presigned browser uploads use `UPLOAD_MODE=presigned`, set an HTTPS `S3_PUBLIC_ENDPOINT` pointing at your storage, and configure `S3_CORS_ORIGINS`.
+## Build from a source checkout
 
-## Start on the Docker host
-
-Use a checkout of the same revision. Place the generated `.env` and any generated `garage.toml` or `restic-password` files in `deploy/compose` on the host. Keep them private. From the repository root, build the image and start the stack with Docker.
+Build the source image from the repository root if you want to deploy a checkout.
 
 ```sh
 docker build -t backbricks/server:local .
-docker compose --env-file deploy/compose/.env -f deploy/compose/compose.yaml up -d --wait
 ```
 
-Compose runs migrations before starting the app. Run the remaining Compose commands from `deploy/compose` on your Docker host.
+Open a terminal in `deploy/compose` and set `image=backbricks/server:local`.
+
+## Configure and start
+
+Run these commands from the deployment directory, using the image set above. Replace `https://backbricks.example.com` with your deployment's HTTPS origin.
+
+```sh
+docker run --rm --network none --user "$(id -u):$(id -g)" \
+  --mount "type=bind,source=$PWD,target=/config" --entrypoint bun "$image" \
+  --no-env-file /app/backbricks.js deploy configure --out /config --image "$image" \
+  --public-url https://backbricks.example.com --modules forms,uploads,reviews --scan --backup
+docker compose up -d --wait
+```
+
+The configuration command writes private settings and refuses to replace existing files. Compose runs migrations before starting the app. Use `--modules forms` and omit `--scan` for a minimal install. For Uploads without ClamAV, omit `--scan` and choose an explicitly unscanned upload area. The default upload mode streams through the app to private Garage. For presigned browser uploads use `UPLOAD_MODE=presigned`, set an HTTPS `S3_PUBLIC_ENDPOINT` pointing at your storage, and configure `S3_CORS_ORIGINS`.
 
 For the first dashboard account, place the chosen name, email and a long password in a mode-0600 JSON file with the keys `name`, `email` and `password`. Feed it directly to the one-shot setup process from your trusted server terminal.
 
@@ -74,4 +82,4 @@ Verify sign-in, an existing form entry, private file bytes, and published review
 3. Run `docker compose run --rm migrate` before restarting. Migrations are forward-only.
 4. Start the stack and check `/readyz`, dashboard sign-in, and one workflow per enabled module. Recover with the previous image and the corresponding backup if needed.
 
-See the [self-hosting threat model](../../docs/SECURITY-MODEL.md) for deployment assumptions and the [private reporting process](../../SECURITY.md).
+See the [self-hosting threat model](https://github.com/nolliebigspin/backbricks/blob/main/docs/SECURITY-MODEL.md) for deployment assumptions and the [private reporting process](https://github.com/nolliebigspin/backbricks/security/policy).

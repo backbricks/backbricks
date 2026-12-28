@@ -25,6 +25,7 @@
     "lint:arch": "depcruise apps packages examples --config .dependency-cruiser.json",
     "lint:workflows": "actionlint",
     "changeset": "changeset",
+    "release:prepare": "bun scripts/release/prepare.ts",
     "release:version": "changeset version",
     "db:generate": "bun run --cwd packages/db generate",
     "db:migrate": "bun apps/server/src/main.ts migrate",

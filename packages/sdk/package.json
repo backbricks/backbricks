@@ -4,6 +4,11 @@
   "private": true,
   "description": "TypeScript SDK for websites and servers",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nolliebigspin/backbricks.git",
+    "directory": "packages/sdk"
+  },
   "type": "module",
   "exports": {
     ".": {

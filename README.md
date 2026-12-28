@@ -35,6 +35,19 @@ BACKBRICKS_MODULES=forms,uploads SCANNER=clamav docker compose --profile storage
 
 For unscanned uploads, run the Uploads-enabled stack with `SCANNER=none` and explicitly choose an unscanned upload area. A protected area fails closed if scanning is unavailable. The dashboard proxies the API on the development `PUBLIC_URL` (`http://localhost:5173`). See [Compose](compose.yaml) for ports and [storage setup](docs/storage-contracts.md) for browser origins and provider checks.
 
+## Try the release candidate from source
+
+The `1.0.0-rc.0` candidate combines Forms, Uploads and Reviews. Until the [prerelease](https://github.com/nolliebigspin/backbricks/releases) is published, build it from this checkout with the [repository tools](CONTRIBUTING.md). Run `bun install --frozen-lockfile` and `bun run release:prepare` to create the Compose archive, SDK, CLI and checksums under `dist/release/1.0.0-rc.0/`. Use the [source image instructions](deploy/compose/README.md#build-from-a-source-checkout) to run the matching server.
+
+From your website project, point `release` at that directory and install the two tarballs with Node.js 20 or newer.
+
+```sh
+release=/path/to/backbricks/dist/release/1.0.0-rc.0
+npm install "$release/backbricks-sdk-1.0.0-rc.0.tgz"
+npm install --save-dev "$release/backbricks-1.0.0-rc.0.tgz"
+npx backbricks --help
+```
+
 ## Run the preview image
 
 The published 0.1.0 image serves Forms. Use [`.env.example`](.env.example) to configure PostgreSQL, `BACKBRICKS_MODULES=forms`, a unique `APP_SECRET` and an HTTPS `PUBLIC_URL`.

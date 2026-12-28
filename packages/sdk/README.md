@@ -1,6 +1,8 @@
 # @backbricks/sdk
 
-TypeScript SDK for websites and servers (MIT). Dependency-free ESM; runs in browsers, Node ≥ 20 and Bun. See the [release status](../../docs/MILESTONES.md#m5--agent-ready--v040) for npm availability. To build both client tarballs from source, run `bun scripts/release/package-clients.ts 0.4.0` at the repository root.
+TypeScript SDK for browsers, Node ≥ 20 and Bun (MIT). The website client has no runtime dependencies. The admin client uses `openapi-fetch`.
+
+Once the candidate is published, install it with `npm install @backbricks/sdk@next`. To try the SDK before publication, [build the preview tools from source](https://backbricks.app/docs/cli#install-the-preview-tools).
 
 ```ts
 import { BackbricksError, createClient } from '@backbricks/sdk';

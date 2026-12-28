@@ -1,6 +1,6 @@
 # Milestones
 
-**Current source** — M5 (Agent-ready) merged in [PR #20](https://github.com/nolliebigspin/backbricks/pull/20) with green CI. **Latest published image** — [v0.1.0](https://github.com/nolliebigspin/backbricks/tree/v0.1.0). **Next** — plan and execute M6 in [PLAN.md](../PLAN.md).
+**Current source** — M6 implementation merged in [PR #24](https://github.com/nolliebigspin/backbricks/pull/24). **Latest published image** — [v0.1.0](https://github.com/nolliebigspin/backbricks/tree/v0.1.0). **Next** — verify and publish the M6 candidate in [PLAN.md](../PLAN.md).
 
 The open-source track ends with a production-ready self-hosted 1.0. Managed cloud work follows. Preview minors may change internal config and database schemas with migration notes. Keep the public `/v1` API additive, config versioned and migrations forward-only. [Release process](../CONTRIBUTING.md#releasing-maintainers)
 
@@ -20,19 +20,19 @@ Merged in [PR #10](https://github.com/nolliebigspin/backbricks/pull/10) and publ
 
 ### M3 · Uploads → `v0.2.0`
 
-Merged in [PR #14](https://github.com/nolliebigspin/backbricks/pull/14). Server-finalized direct uploads, copy-then-scan, form attachments, private downloads and durable cleanup. Preview tag and image pending. [Evidence](progress/phase-3.md)
+Merged in [PR #14](https://github.com/nolliebigspin/backbricks/pull/14). Server-finalized direct uploads, copy-then-scan, form attachments, private downloads and durable cleanup. Included in the M6 release candidate. [Evidence](progress/phase-3.md)
 
 ### M4 · Reviews → `v0.3.0`
 
-Merged in [PR #19](https://github.com/nolliebigspin/backbricks/pull/19). Private submissions and moderation, published reads with field allowlisting and ETags, ratings and retention. Preview tag and image pending. [Evidence](progress/phase-4.md)
+Merged in [PR #19](https://github.com/nolliebigspin/backbricks/pull/19). Private submissions and moderation, published reads with field allowlisting and ETags, ratings and retention. Included in the M6 release candidate. [Evidence](progress/phase-4.md)
 
 ### M5 · Agent-ready → `v0.4.0`
 
-Merged in [PR #20](https://github.com/nolliebigspin/backbricks/pull/20). Config-as-code CLI, scoped stdio MCP, packaged SDK/admin client, dashboard connection wizard, Starlight docs and examples. Scenario A passed in CI. Local acceptance also proved a real Claude Code MCP write, Node/Bun installation of both tarballs, and an SDK browser root of 4,528 gzip bytes. Preview tag, image and public npm publication pending. [Evidence](progress/phase-5.md)
+Merged in [PR #20](https://github.com/nolliebigspin/backbricks/pull/20). Config-as-code CLI, scoped stdio MCP, packaged SDK/admin client, dashboard connection wizard, Starlight docs and examples. Scenario A passed in CI. Local acceptance also proved a real Claude Code MCP write, Node/Bun installation of both tarballs, and an SDK browser root of 4,528 gzip bytes. The M6 release candidate includes the client packages. Public npm publication is pending. [Evidence](progress/phase-5.md)
 
 ### M6 · Open Source 1.0 → `v1.0.0`
 
-**Status** — [P6 implementation](progress/phase-6.md) is ready for review. The source candidate has been tested locally. The maintainer will review product documentation and dashboard UI before authorizing the `v1.0.0` tag or publication. [Open release decisions](../OPEN_QUESTIONS.md)
+**Status** — The [P6 implementation](progress/phase-6.md) is merged, including a green Scenario C run for production recovery and upgrades. The maintainer approved the `v1.0.0-rc.0` release candidate from current source. It combines the three unpublished preview milestones. Stable `v1.0.0` remains subject to the product documentation and dashboard UI review. [Open release decisions](../OPEN_QUESTIONS.md)
 
 **Exit criteria**
 

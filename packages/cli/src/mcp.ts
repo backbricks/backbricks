@@ -2,6 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 
+import manifest from '../package.json' with { type: 'json' };
 import { apply, plan } from './configuration.ts';
 import { CliError, redact } from './errors.ts';
 import schema from './generated/config-schema.json' with { type: 'json' };
@@ -17,6 +18,11 @@ import {
 import { currentConfig, frameworks } from './project-files.ts';
 import type { Target } from './target.ts';
 import { validateConfig, validInstanceKey } from './validation.ts';
+
+// The release builder injects the version used for the staged npm manifest.
+declare const BACKBRICKS_CLI_VERSION: string;
+const version =
+  typeof BACKBRICKS_CLI_VERSION === 'undefined' ? manifest.version : BACKBRICKS_CLI_VERSION;
 
 const objectInput = z.record(z.string(), z.unknown());
 const keyInput = z.string().refine(validInstanceKey, 'Use a valid Backbricks instance key.');
@@ -41,7 +47,7 @@ async function tool(run: () => Promise<object>) {
 }
 
 export async function startMcp(target: Target) {
-  const server = new McpServer({ name: 'backbricks', version: '0.4.0' });
+  const server = new McpServer({ name: 'backbricks', version });
   server.registerTool(
     'project_info',
     { description: 'Read the linked project and public integration settings.' },

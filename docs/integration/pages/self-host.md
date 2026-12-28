@@ -33,4 +33,4 @@ docker compose --profile storage --profile scan down
 
 For the released Forms preview, follow the [published image instructions](https://github.com/nolliebigspin/backbricks#run-the-preview-image). They show how to configure PostgreSQL, run migrations, and start `ghcr.io/nolliebigspin/backbricks:0.1.0`.
 
-For all three modules, the [source deployment runbook](https://github.com/nolliebigspin/backbricks/blob/main/deploy/compose/README.md) covers preparing settings from a development checkout, then using Docker on the server for HTTPS, first-owner setup, and encrypted backups.
+For all three modules, follow the [production Compose runbook](https://github.com/nolliebigspin/backbricks/blob/main/deploy/compose/README.md). It covers building and configuring with Docker, HTTPS, first-owner setup, and encrypted backups.

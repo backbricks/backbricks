@@ -36,4 +36,18 @@ Use `backbricks admin list --json` as the generated list of operation IDs, role/
 
 ## Release handoff
 
-The source is prepared for the docs and UI review. Before tagging or publishing, complete Q2 and Q29, finish the legacy source SPDX annotation pass, reactivate the staged Changeset after the outstanding previews, and confirm GitHub CI and a clean release install. Release work is tracked as P6.7b.
+The implementation merged in [PR #24](https://github.com/nolliebigspin/backbricks/pull/24). The approved M6 candidate combines the pending preview changesets as `v1.0.0-rc.0`. Follow the [release checklist](../releases/m6-rc.md) for the hosted rehearsal and registry verification.
+
+### P6.7rc · Local rehearsal on 2026-12-15
+
+The release worktree starts at `aedc204` on `origin/main`. [PR #33](https://github.com/nolliebigspin/backbricks/pull/33) was still open during this run. Rehearse the merged commit on GitHub before tagging.
+
+- `CI=true bun run check` passed with 736 tests. All seven builds passed. OpenAPI compatibility passed against both `origin/main` and `v0.1.0`. Workflow lint passed and seven local checks exercised the tag and publication guards.
+- Changesets reproduced the server version, changelog and four prerelease changesets from a fresh export. `bun run release:prepare` built the Compose archive and two npm packages. All three SHA-256 checksums matched.
+- Both `npm publish --dry-run --access public --tag next` checks passed. In a clean directory, Node 20.20.2, Node 24.22.1 and Bun 1.4.4 loaded the SDK, admin and proof-of-work exports and ran the CLI. The installed TypeScript declarations passed a strict consumer check.
+- The SDK browser test and all 25 Chromium journeys passed. Scenario A installed both RC tarballs and checked the version advertised by the MCP server. The browser SDK entry measured 4,601 bytes gzipped.
+- The Linux amd64 image passed the four module smoke tests. Scenario C verified production TLS, first-owner setup, a scanned upload, Forms, Reviews, encrypted backup and restore, cleanup, the `0.1.0` Forms upgrade and the minimal deployments.
+- The extracted archive generated settings using the local candidate image. A second run preserved them. A fresh Forms deployment started with Docker Compose, accepted first-owner setup and returned a healthy readiness response.
+- Hosted release jobs, GHCR attestation verification, public npm provenance and a clean install from the published downloads remain open. See the [release checklist](../releases/m6-rc.md).
+
+Before stable 1.0, finish the docs and dashboard UI review, close Q2 and Q29, finish the legacy source SPDX annotation pass, and rerun the release checks. Stable publication is tracked as P6.7b.
