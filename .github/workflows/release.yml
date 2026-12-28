@@ -178,7 +178,7 @@ jobs:
           sha256sum -c SHA256SUMS
           if [ -n "$NODE_AUTH_TOKEN" ]; then
             export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/backbricks-npmrc"
-            printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
+            printf '%s\n' "//registry.npmjs.org/:_authToken=\${NODE_AUTH_TOKEN}" > "$NPM_CONFIG_USERCONFIG"
           fi
           npm publish "./$PACKAGE-$VERSION.tgz" --access public --tag next --provenance
 
