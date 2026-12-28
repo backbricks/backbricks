@@ -5,12 +5,13 @@ import { z } from 'zod';
 
 import { REPOSITORY_ROOT } from '../api/paths.ts';
 
-const version = z.string().regex(/^\d+\.\d+\.\d+(?:-[\da-z.-]+)?$/);
+export const releaseVersionSchema = z.string().regex(/^\d+\.\d+\.\d+(?:-[\da-z.-]+)?$/);
 const manifestSchema = z.object({
   name: z.string(),
-  version,
+  version: releaseVersionSchema,
   description: z.string(),
   license: z.literal('MIT'),
+  repository: z.object({ type: z.literal('git'), url: z.url(), directory: z.string() }),
   type: z.literal('module'),
   engines: z.object({ node: z.string() }),
   dependencies: z.record(z.string(), z.string()),
@@ -45,6 +46,7 @@ function sdkEntry(directory: string) {
 
 /** Prepare installable artifacts. Registry ownership and publication are separate. */
 export async function packageClients(releaseVersion?: string) {
+  const effectiveVersion = releaseVersionSchema.optional().parse(releaseVersion);
   const output = join(REPOSITORY_ROOT, 'dist/clients');
   const sdk = join(REPOSITORY_ROOT, 'packages/sdk');
   const cli = join(REPOSITORY_ROOT, 'packages/cli');
@@ -58,11 +60,25 @@ export async function packageClients(releaseVersion?: string) {
     ),
   );
   if (!sdkManifest || !cliManifest) throw new Error('Client manifests are missing.');
-  await Promise.all([command(['bun', 'run', 'build'], sdk), command(['bun', 'run', 'build'], cli)]);
+  const cliVersion = effectiveVersion ?? cliManifest.version;
+  await Promise.all([
+    command(['bun', 'run', 'build'], sdk),
+    command(
+      [
+        'bun',
+        'run',
+        'build',
+        '--outfile',
+        join(cliStage, 'dist/backbricks.js'),
+        '--define',
+        `BACKBRICKS_CLI_VERSION=${JSON.stringify(cliVersion)}`,
+      ],
+      cli,
+    ),
+  ]);
   await command(['bunx', '--no-install', 'tsc', '-p', 'tools/tsconfig.declarations.json'], sdk);
   await Promise.all([
     cp(join(sdk, 'dist'), join(sdkStage, 'dist'), { recursive: true }),
-    cp(join(cli, 'dist'), join(cliStage, 'dist'), { recursive: true }),
     copyFile(join(sdk, 'LICENSE'), join(sdkStage, 'LICENSE')),
     copyFile(join(cli, 'LICENSE'), join(cliStage, 'LICENSE')),
     copyFile(join(sdk, 'README.md'), join(sdkStage, 'README.md')),
@@ -82,7 +98,6 @@ export async function packageClients(releaseVersion?: string) {
 
   const pin = sdkManifest.dependencies['openapi-fetch'];
   if (!pin) throw new Error('The SDK management dependency is missing.');
-  const effectiveVersion = releaseVersion === undefined ? undefined : version.parse(releaseVersion);
   await writeFile(
     join(sdkStage, 'package.json'),
     JSON.stringify(
@@ -102,7 +117,7 @@ export async function packageClients(releaseVersion?: string) {
     JSON.stringify(
       {
         ...cliPackage,
-        version: effectiveVersion ?? cliManifest.version,
+        version: cliVersion,
         bin: { backbricks: './dist/backbricks.js' },
       },
       null,

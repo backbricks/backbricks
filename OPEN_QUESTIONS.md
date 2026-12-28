@@ -4,7 +4,7 @@ Resolve these at their task gates. Record approved architecture decisions in [AD
 
 ## Q2
 
-**Who owns and can publish the npm packages?** Public lookups for `backbricks` and `@backbricks/sdk` returned 404 on 2026-11-23. The maintainer needs to confirm the names, publisher access, and the trusted publishing/provenance setup before the M5 npm preview or M6 release. Local tarballs already passed dry-run checks. [M5 evidence](docs/progress/phase-5.md#release-handoff)
+**Who owns and can publish the npm packages?** The public registry returned 404 for both `backbricks` and `@backbricks/sdk` on 2026-12-15. Both RC tarballs passed clean installs and npm publish dry runs. The maintainer still needs to confirm rights to the unscoped name and the `@backbricks` scope, then configure the [first publication](docs/releases/m6-rc.md#maintainer-settings). Close this after the registry install, integrity and provenance checks succeed.
 
 ## Q28
 

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
+import manifest from '../package.json';
 import adminCatalog from './generated/admin-commands.json';
 import { atomicText } from './local-files.ts';
 
@@ -256,6 +257,7 @@ test.each(['node', 'bun'])(
       const client = new Client({ name: 'backbricks-cli-test', version: '1' });
       try {
         await client.connect(transport);
+        expect(client.getServerVersion()?.version).toBe(manifest.version);
         const { tools } = await client.listTools();
         expect(tools.map(({ name }) => name)).toContain('form_upsert');
         expect(tools.every(({ name }) => !/delete|revoke|keys/.test(name))).toBe(true);

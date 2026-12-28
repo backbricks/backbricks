@@ -12,7 +12,7 @@ mise run scan
 CI=true bun run check
 ```
 
-For browser tests, run `bun run build` and install Chromium with `bunx playwright install chromium`. The full suite includes Scenario A, which needs `bun scripts/release/package-clients.ts 0.4.0` before `bun run test:e2e`. Use `bun run test:e2e <spec>` for focused runs. [CI commands](.github/workflows/ci.yml)
+For browser tests, run `bun run build` and install Chromium with `bunx playwright install chromium`. The full suite includes Scenario A, which needs `bun run release:prepare` before `bun run test:e2e`. Use `bun run test:e2e <spec>` for focused runs. [CI commands](.github/workflows/ci.yml)
 
 Run `bun run api:generate` after changing route contracts. Review the generated patch and run `bun run api:check`. Keep test databases and storage isolated from deployment data. If expiry tests fail after laptop suspension, check the Docker VM clock against the host.
 
@@ -34,7 +34,9 @@ The product version is `@backbricks/server`. Add a [changeset](.changeset/README
 2. Create and push a signed tag matching the server version on the approved release commit. The [Release workflow](.github/workflows/release.yml) builds, smoke-tests and publishes `ghcr.io/nolliebigspin/backbricks:<version>`. A manual run can rehearse the build without publication.
 3. For M5 and later, package clients with `bun scripts/release/package-clients.ts <version>`. Verify clean installs and publish through the approved npm identity with provenance. Track registry access in [Q2](OPEN_QUESTIONS.md#q2).
 
-The remaining previews follow **Uploads 0.2.0 → Reviews 0.3.0 → Agent-ready 0.4.0**. Version Uploads from its [merge revision](https://github.com/nolliebigspin/backbricks/pull/14) with the active Uploads changeset. Carry forward the prior version/changelog and consumed changeset state, then activate the [Reviews](docs/releases/reviews-developer-preview.changeset.md) and [Agent-ready](docs/releases/agent-ready-developer-preview.changeset.md) changesets one at a time against their respective source. Changesets combines pending bumps for a package, so verify each bump and source boundary before its tag.
+The M6 release candidate combines the unpublished Uploads, Reviews and Agent-ready changes with the production self-hosting and CLI work. Changesets is in `rc` mode. When stable 1.0 is approved, use `changeset pre exit` and `bun run release:version` to graduate the existing changesets.
+
+Use the [M6 release checklist](docs/releases/m6-rc.md) for the exact registry settings, dry run, signed tag, npm publication, GitHub downloads, and clean-install verification.
 
 ## Policies
 

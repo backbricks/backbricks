@@ -9,6 +9,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { z } from 'zod';
 
+import serverManifest from '../apps/server/package.json' with { type: 'json' };
 import { garageTestSettings } from '../scripts/test/garage.ts';
 import { allowExampleOrigin, provisionExample } from './example-site.ts';
 import { expect, test } from './fixtures.ts';
@@ -16,6 +17,7 @@ import { scenarioEnvironment } from './scenario.config.ts';
 import { serveStaticBuild } from './static-build.ts';
 
 const exec = promisify(execFile);
+const { version } = serverManifest;
 const binary = 'node_modules/backbricks/dist/backbricks.js';
 const projectRoot = fileURLToPath(new URL('..', import.meta.url));
 const astroExample = join(projectRoot, 'examples', 'astro');
@@ -62,8 +64,8 @@ test('Scenario A integrates contact, a private CV and testimonials through the p
         'install',
         '--ignore-scripts',
         '--no-audit',
-        join(projectRoot, 'dist/clients/backbricks-0.4.0.tgz'),
-        join(projectRoot, 'dist/clients/backbricks-sdk-0.4.0.tgz'),
+        join(projectRoot, `dist/clients/backbricks-${version}.tgz`),
+        join(projectRoot, `dist/clients/backbricks-sdk-${version}.tgz`),
       ],
       { cwd: directory },
     );
@@ -108,6 +110,7 @@ test('Scenario A integrates contact, a private CV and testimonials through the p
           env: { ...environment, PATH: environment.PATH ?? '/usr/bin:/bin' },
         }),
       );
+      expect(mcp.getServerVersion()?.version).toBe(version);
       const result = await mcp.callTool({
         name: 'form_upsert',
         arguments: {

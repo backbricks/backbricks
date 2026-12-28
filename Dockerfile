@@ -41,6 +41,17 @@ COPY packages/db packages/db
 COPY packages/modules packages/modules
 COPY apps/server apps/server
 
+# The deployment host runs the existing CLI without installing a host runtime.
+FROM oven/bun:${BUN_VERSION} AS cli
+WORKDIR /app
+COPY --from=manifests /manifests ./
+RUN bun install --frozen-lockfile --ignore-scripts --production --filter backbricks
+COPY tsconfig.base.json ./
+COPY packages/cli packages/cli
+COPY packages/sdk packages/sdk
+COPY docs/integration docs/integration
+RUN bun run --cwd packages/cli build
+
 FROM oven/bun:${BUN_VERSION}-slim AS runtime
 LABEL org.opencontainers.image.title="Backbricks" \
       org.opencontainers.image.description="Headless backend features for websites (server, worker, dashboard)" \
@@ -52,6 +63,9 @@ ENV NODE_ENV=production \
     BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
 COPY --from=server --chown=root:root /app /app
 COPY --from=web --chown=root:root /app/apps/web/dist /app/apps/web/dist
+COPY --from=cli --chown=root:root /app/packages/cli/dist/backbricks.js /app/backbricks.js
+COPY --chown=root:root LICENSE /app/LICENSE
+COPY --chown=root:root packages/cli/LICENSE /app/CLI-LICENSE
 USER bun
 EXPOSE 3000
 # No HEALTHCHECK here: it would apply to every role, and `worker`/`migrate` serve no HTTP.

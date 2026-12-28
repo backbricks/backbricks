@@ -4,6 +4,11 @@
   "private": true,
   "description": "Backbricks CLI and MCP server",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nolliebigspin/backbricks.git",
+    "directory": "packages/cli"
+  },
   "bin": {
     "backbricks": "./dist/backbricks.js"
   },

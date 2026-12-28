@@ -1,5 +1,19 @@
 # @backbricks/server
 
+## 1.0.0-rc.0
+
+### Major Changes
+
+- Prepare production self-hosting with optional module profiles, first-owner setup, private storage proxy, backup and restore, and dashboard administration from the CLI.
+
+### Minor Changes
+
+- Add the agent integration surface for forms, uploads and reviews. This preview includes the config-as-code CLI, separately scoped MCP actions, audited test form submissions, installable SDK and CLI candidates, integration docs and examples, and the dashboard agent connection wizard.
+
+- Add review collections for visitor submissions, manual moderation, and explicit publication. Serve paginated reviews and rating distributions with conditional GETs. Add the localized Reviews dashboard, SDK methods, and a testimonials example. Reviews runs with PostgreSQL alone and participates in the shared retention and erasure workflows.
+
+- [#14](https://github.com/nolliebigspin/backbricks/pull/14) [`616ea15`](https://github.com/nolliebigspin/backbricks/commit/616ea156d0841d4bb31db3b57708cab2234fd5ad) Thanks [@nolliebigspin](https://github.com/nolliebigspin)! - Add private file uploads with upload areas, server-finalized storage sessions, detected file types and optional ClamAV scanning. Add the Files dashboard, owner-bound form attachments, audited short-lived downloads and SDK upload progress/cancellation. Include durable object cleanup, complete subject exports, streaming attachment archives and object-backed subject/project erasure. Uploads remains optional; unscanned areas require explicit selection.
+
 ## 0.1.0
 
 ### Minor Changes
