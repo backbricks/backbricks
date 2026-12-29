@@ -36,7 +36,7 @@ Select EU compute, Postgres, object storage and SMTP during C1. Compare current 
 | Reviews | Moderation, publish status, "verification method" field | Transparency duties about review authenticity (§ 5b UWG in Germany), shown as hints in the dashboard |
 | Consent | Consent field with version | Wording is the site operator's responsibility |
 | Backups containing deleted data | 30-day rotation | Disclosure in privacy policy/DPA |
-| License | License files, SPDX headers, DCO check | License setup, trademark registration |
+| License | License files, SPDX headers, contribution terms | License setup, trademark registration |
 | Records of processing, imprint, terms, privacy policy | – | Have them drafted |
 
 ## 6. Remote MCP (C3.2, optional)

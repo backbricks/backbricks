@@ -63,7 +63,7 @@ For all three modules, run the local Compose preview above. The [source deployme
 
 ## Contribute
 
-- [Contributor workflow](CONTRIBUTING.md) covers setup, tests, DCO and releases. [AGENTS.md](AGENTS.md) gives coding agents the repository rules.
+- [Contributor workflow](CONTRIBUTING.md) covers setup, tests, contributions and releases. [AGENTS.md](AGENTS.md) gives coding agents the repository rules.
 - [Architecture](docs/ARCHITECTURE.md), [module catalog](docs/MODULES.md) and [ADRs](docs/adr/) explain the system.
 - [Execution plan](PLAN.md) shows the next tasks and blockers.
 - Report vulnerabilities through the private channel in [SECURITY.md](SECURITY.md). See the [Code of Conduct](CODE_OF_CONDUCT.md).

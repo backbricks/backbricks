@@ -22,7 +22,7 @@ Run `mise run codegraph -- init` to create a local index. With an existing index
 
 ## Pull requests
 
-Branch from `main` and keep each PR focused. Use [Conventional Commits](https://www.conventionalcommits.org/) with the task or issue ID. Sign off every commit with `git commit -s` under your own identity to certify the [Developer Certificate of Origin](https://developercertificate.org/). The commit hook and CI check the sign-off. The pre-push hook runs affected checks. Fill in the PR template and wait for green CI before merge.
+Branch from `main` and keep each PR focused. Use [Conventional Commits](https://www.conventionalcommits.org/) with the task or issue ID. The commit hook checks the subject format. A `Signed-off-by` trailer is optional. See [the contribution terms](LICENSING.md#contributions). The pre-push hook runs affected checks. Fill in the PR template and wait for green CI before merge.
 
 If you use a coding agent, disclose the tool in the PR and review and understand every line before merging. Review changes to agent instructions, tool configs, setup scripts, Git hooks and workflows before loading or executing them. [.github/CODEOWNERS](.github/CODEOWNERS)
 
@@ -30,7 +30,7 @@ If you use a coding agent, disclose the tool in the PR and review and understand
 
 The product version is `@backbricks/server`. Add a [changeset](.changeset/README.md) for a user-visible change. Once a release is authorized:
 
-1. Use the source revision for that release. Run `bun run release:version` with a GitHub token that can read the repository and user metadata. Review the generated version and changelog in a signed-off PR.
+1. Use the source revision for that release. Run `bun run release:version` with a GitHub token that can read the repository and user metadata. Review the generated version and changelog in a pull request.
 2. Create and push a signed tag matching the server version on the approved release commit. The [Release workflow](.github/workflows/release.yml) builds, smoke-tests and publishes `ghcr.io/nolliebigspin/backbricks:<version>`. A manual run can rehearse the build without publication.
 3. For M5 and later, package clients with `bun scripts/release/package-clients.ts <version>`. Verify clean installs and publish through the approved npm identity with provenance. Track registry access in [Q2](OPEN_QUESTIONS.md#q2).
 

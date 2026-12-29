@@ -93,3 +93,4 @@ Short documents that record significant decisions: deviations from or refinement
 - [ADR-0080](0080-mcp-audit-channel.md) · MCP audit channel
 | [0081](0081-cli-dashboard-authorization.md) | CLI admin operations through existing dashboard sessions and scoped keys |
 | [0082](0082-production-bootstrap-and-storage-proxy.md) | Production bootstrap, private storage proxy and backup |
+| [0083](0083-optional-commit-sign-offs.md) | Optional commit sign-offs | accepted |

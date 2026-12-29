@@ -9,7 +9,6 @@
 - [ ] No duplicated logic: existing helpers, schemas and components were reused (see AGENTS.md §2)
 - [ ] Invariants I1–I19 respected (AGENTS.md §3)
 - [ ] Docs/ADR updated if behavior or a decision changed
-- [ ] All commits are signed off (`git commit -s`)
 
 ## AI assistance
 
