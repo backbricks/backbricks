@@ -22,7 +22,7 @@ This document explains system boundaries. Follow [ADRs](adr/) for decisions, the
 | 12 | Uploads | Server-finalized presigned part PUT, signed size/type, **copy-then-scan**, private by default | [0013](adr/0013-presigned-uploads-copy-then-scan.md), [0072](adr/0072-server-finalized-upload-sessions.md) |
 | 13 | Agent integration | REST + OpenAPI, SDK, CLI with **config-as-code**, **stdio MCP inside the CLI**; remote MCP later | [0014](adr/0014-agent-integration.md) |
 | 14 | Local development | **Docker Compose** for the whole dev environment; the same file in CI | [0015](adr/0015-docker-compose-dev-environment.md) |
-| 15 | License | **AGPL-3.0-only** platform, **MIT** SDK/CLI/examples/skills, **DCO**, trademark policy | [0016](adr/0016-licensing.md) |
+| 15 | License | **AGPL-3.0-only** platform, **MIT** SDK/CLI/examples/skills, optional commit sign-offs, trademark policy | [0016](adr/0016-licensing.md), [0083](adr/0083-optional-commit-sign-offs.md) |
 | 16 | Self-host vs. cloud | **Same code**, `DEPLOYMENT_MODE=self_hosted\|cloud`, differences only via injected interfaces | [0017](adr/0017-self-host-and-cloud-same-code.md) |
 | 17 | Priority | **Open-source release first** (M0–M6), managed cloud afterwards (C1–C3) | [0018](adr/0018-open-source-first.md) |
 | 18 | Module selection | **Every module is optional** (`BACKBRICKS_MODULES`); infrastructure derived from enabled modules (§C.7) | [0019](adr/0019-optional-modules.md) |
@@ -630,7 +630,7 @@ Dependency directions between these: AGENTS.md §2.1.
 
 ### G.3 License
 
-AGPL-3.0-only for `apps/*`, `packages/{core,db,auth,adapters,modules,ui,api-contract}`, `cloud/`; **MIT** for `packages/sdk`, `packages/cli`, `examples/*`, `skills/*` (customer websites never embed AGPL code). Contributions under **DCO**; if dual licensing is ever wanted, switch to a CLA before the first external contribution. See the project trademark policy for use of the Backbricks name. Details: `LICENSING.md`, `TRADEMARKS.md`, ADR-0016. Legal review before 1.0.
+AGPL-3.0-only for `apps/*`, `packages/{core,db,auth,adapters,modules,ui,api-contract}`, `cloud/`; **MIT** for `packages/sdk`, `packages/cli`, `examples/*`, `skills/*` (customer websites never embed AGPL code). Contributions follow the license of the affected component. Commit sign-offs are optional (ADR-0083). See the project trademark policy for use of the Backbricks name. Details: `LICENSING.md`, `TRADEMARKS.md`, ADR-0016. Legal review before 1.0.
 
 ### G.4 Self-hosting (Docker Compose)
 
@@ -710,7 +710,7 @@ Milestones, scope, exit criteria and effort: `docs/MILESTONES.md`. Tasks: `PLAN.
 | 6 | **Competition** (Formspree, Basin, UploadThing, Supabase/Pocketbase, testimonial tools, AI builders with bundled backends) | Agent-native + EU + open source + non-technical dashboard + several modules from one place |
 | 7 | **Secret key leaks by agents** and destructive agent changes | Scopes and presets, browser detection, `doctor`, plan/apply, no delete tools, revisions |
 | 8 | **Unstable API contract** with websites you don't control | Contract-first, additive-only, drift checks, deprecation policy |
-| 9 | **License choice**; relicensing without CLA impossible | AGPL core + MIT clients, DCO, trademark, decide before the first external PR |
+| 9 | **License choice**; relicensing without CLA impossible | AGPL core + MIT clients, component contribution terms, trademark policy |
 | 10 | **Toolchain maturity** (Bun compatibility, oxfmt 0.x, TS 7 ecosystem, S3/ClamAV) | Library spike (ADR-0020), storage contract tests, tool-local fallbacks |
 
 ### J.2 Get right from the start (expensive to change)
@@ -723,7 +723,7 @@ Milestones, scope, exit criteria and effort: `docs/MILESTONES.md`. Tasks: `PLAN.
 6. Error format and codes as API contract; `/v1` additive-only
 7. Postgres as the only stateful core dependency; one image, multiple roles
 8. Privacy defaults: IP hashing, `expires_at`, hard delete, content-free notifications
-9. Client package license (MIT) and contribution model (DCO/CLA) before the first external contribution
+9. Client package license (MIT) and contribution terms (ADR-0083)
 10. Interfaces for every external service (storage, mailer, scanner, captcha, billing)
 11. Module optionality: the core and every module work with any subset of enabled modules; infrastructure requirements are declared per module (§C.7)
 

@@ -7,7 +7,7 @@ The published `0.1.0` Docker image supports Forms. The source preview also inclu
 
 ## Try it locally
 
-Install Docker with Compose v2. Download or clone the [source repository](https://github.com/nolliebigspin/backbricks) and open a terminal in the checkout. Compose installs the dependencies inside containers.
+Install Docker with Compose v2. Download or clone the [source repository](https://github.com/backbricks/backbricks) and open a terminal in the checkout. Compose installs the dependencies inside containers.
 
 ```sh
 docker compose --profile storage up -d
@@ -31,6 +31,6 @@ docker compose --profile storage --profile scan down
 
 ## Deploy to your own server
 
-For the released Forms preview, follow the [published image instructions](https://github.com/nolliebigspin/backbricks#run-the-preview-image). They show how to configure PostgreSQL, run migrations, and start `ghcr.io/nolliebigspin/backbricks:0.1.0`.
+For the released Forms preview, follow the [published image instructions](https://github.com/backbricks/backbricks#run-the-preview-image). They show how to configure PostgreSQL, run migrations, and start `ghcr.io/nolliebigspin/backbricks:0.1.0`.
 
-For all three modules, follow the [production Compose runbook](https://github.com/nolliebigspin/backbricks/blob/main/deploy/compose/README.md). It covers building and configuring with Docker, HTTPS, first-owner setup, and encrypted backups.
+For all three modules, follow the [production Compose runbook](https://github.com/backbricks/backbricks/blob/main/deploy/compose/README.md). It covers building and configuring with Docker, HTTPS, first-owner setup, and encrypted backups.

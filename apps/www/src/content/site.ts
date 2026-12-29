@@ -7,7 +7,7 @@ export function publicPageUrl(pathname: string) {
   return new URL(pathname.replace(/(?:\/index)?\.html$/, '') || '/', siteUrl);
 }
 
-const repoUrl = 'https://github.com/nolliebigspin/backbricks';
+const repoUrl = 'https://github.com/backbricks/backbricks';
 
 export const links = {
   repo: repoUrl,

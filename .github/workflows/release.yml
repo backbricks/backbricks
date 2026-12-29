@@ -1,7 +1,7 @@
 name: Release
 
 # A pushed version tag (`v0.1.0`) builds, smoke-tests and publishes the image to
-# ghcr.io/nolliebigspin/backbricks (Q3, D50). The maintainer creates and pushes the signed tag.
+# ghcr.io/backbricks/backbricks (Q3, D50). The maintainer creates and pushes the signed tag.
 # A manual run builds and smoke-tests the same image and pushes only when asked to.
 on:
   push:
@@ -25,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE: ghcr.io/nolliebigspin/backbricks
+  IMAGE: ghcr.io/backbricks/backbricks
   PUSH: ${{ github.event_name == 'push' || inputs.push }}
 
 jobs:
@@ -170,16 +170,11 @@ jobs:
       - name: Publish client package with provenance
         working-directory: dist/release
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           PACKAGE: ${{ matrix.package }}
           VERSION: ${{ needs.artifacts.outputs.version }}
           NPM_CONFIG_REGISTRY: https://registry.npmjs.org
         run: |
           sha256sum -c SHA256SUMS
-          if [ -n "$NODE_AUTH_TOKEN" ]; then
-            export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/backbricks-npmrc"
-            printf '%s\n' "//registry.npmjs.org/:_authToken=\${NODE_AUTH_TOKEN}" > "$NPM_CONFIG_USERCONFIG"
-          fi
           npm publish "./$PACKAGE-$VERSION.tgz" --access public --tag next --provenance
 
   verify:

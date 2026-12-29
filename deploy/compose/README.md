@@ -4,7 +4,7 @@ Use an HTTPS origin and Docker Compose v2. Point the hostname at this host and a
 
 ## Download a release bundle
 
-For M6 and later, download `backbricks-compose-<version>.tar.gz` and `SHA256SUMS` from the matching [GitHub release](https://github.com/nolliebigspin/backbricks/releases). Verify the archive against its entry in `SHA256SUMS`. Extract it and open a terminal in the extracted directory. Its `IMAGE` file selects the matching GHCR image. Compose pulls the pinned upstream service images for the enabled profiles.
+For M6 and later, download `backbricks-compose-<version>.tar.gz` and `SHA256SUMS` from the matching [GitHub release](https://github.com/backbricks/backbricks/releases). Verify the archive against its entry in `SHA256SUMS`. Extract it and open a terminal in the extracted directory. Its `IMAGE` file selects the matching GHCR image. Compose pulls the pinned upstream service images for the enabled profiles.
 
 ```sh
 image="$(cat IMAGE)"
@@ -82,4 +82,4 @@ Verify sign-in, an existing form entry, private file bytes, and published review
 3. Run `docker compose run --rm migrate` before restarting. Migrations are forward-only.
 4. Start the stack and check `/readyz`, dashboard sign-in, and one workflow per enabled module. Recover with the previous image and the corresponding backup if needed.
 
-See the [self-hosting threat model](https://github.com/nolliebigspin/backbricks/blob/main/docs/SECURITY-MODEL.md) for deployment assumptions and the [private reporting process](https://github.com/nolliebigspin/backbricks/security/policy).
+See the [self-hosting threat model](https://github.com/backbricks/backbricks/blob/main/docs/SECURITY-MODEL.md) for deployment assumptions and the [private reporting process](https://github.com/backbricks/backbricks/security/policy).

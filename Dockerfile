@@ -56,7 +56,7 @@ FROM oven/bun:${BUN_VERSION}-slim AS runtime
 LABEL org.opencontainers.image.title="Backbricks" \
       org.opencontainers.image.description="Headless backend features for websites (server, worker, dashboard)" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
-      org.opencontainers.image.source="https://github.com/nolliebigspin/backbricks"
+      org.opencontainers.image.source="https://github.com/backbricks/backbricks"
 WORKDIR /app
 ENV NODE_ENV=production \
     # No transpiler cache on disk, so the root file system can be read-only.

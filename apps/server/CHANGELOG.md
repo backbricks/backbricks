@@ -1,5 +1,11 @@
 # @backbricks/server
 
+## 1.0.0-rc.1
+
+### Patch Changes
+
+- Use the Backbricks GitHub organization for the server image, Compose bundle, and npm package source links.
+
 ## 1.0.0-rc.0
 
 ### Major Changes

@@ -1,24 +1,24 @@
-# Ship Backbricks `1.0.0-rc.0`
+# Ship Backbricks `1.0.0-rc.1`
 
 | Artifact | Destination |
 | --- | --- |
-| Linux amd64 server, worker, dashboard, migration, and setup image | `ghcr.io/nolliebigspin/backbricks:1.0.0-rc.0` |
-| CLI and MCP server | `backbricks@1.0.0-rc.0` on npm's `next` tag |
-| TypeScript SDK with `/admin` and `/pow` entry points | `@backbricks/sdk@1.0.0-rc.0` on npm's `next` tag |
+| Linux amd64 server, worker, dashboard, migration, and setup image | `ghcr.io/backbricks/backbricks:1.0.0-rc.1` |
+| CLI and MCP server | `backbricks@1.0.0-rc.1` on npm's `next` tag |
+| TypeScript SDK with `/admin` and `/pow` entry points | `@backbricks/sdk@1.0.0-rc.1` on npm's `next` tag |
 | Compose archive, both npm tarballs, and `SHA256SUMS` | Downloads on the GitHub prerelease |
 
 The SDK includes the generated API types it exposes. The dashboard, worker, and server share the same versioned image. The GitHub tag also identifies the matching source.
 
 ## Maintainer settings
 
-1. Confirm that GitHub Actions is enabled and that the public [GHCR package](https://github.com/users/nolliebigspin/packages/container/package/backbricks) grants this repository write access. The image job uses the repository's `GITHUB_TOKEN` with `packages: write`. [GitHub Container registry setup](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
-2. Confirm that your npm account can publish `backbricks` and can create public packages under `@backbricks`. Just before the first npm run, create a short-lived granular token. Select **Read and write (publish and stage)** for packages and scopes. Include the unscoped CLI and the `@backbricks` scope. If npm requires 2FA for automated publishing, enable **Bypass two-factor authentication** on this token only. Add it as `NPM_TOKEN` under [repository Actions secrets](https://github.com/nolliebigspin/backbricks/settings/secrets/actions). Organization administration permissions alone do not grant publication. [npm token setup](https://docs.npmjs.com/creating-and-viewing-access-tokens/)
-3. After both packages are published, revoke the bootstrap token and delete the repository secret. Before the next npm release, configure trusted publishing on both packages for owner `nolliebigspin`, repository `backbricks`, workflow `release.yml`. Complete the first trusted publish within two days of setup. [npm trusted publishers](https://docs.npmjs.com/trusted-publishers/)
+1. Confirm GitHub Actions can create the [organization image](https://github.com/orgs/backbricks/packages/container/package/backbricks). The image job uses the repository's built-in identity with `packages: write`. New GHCR packages default to private. Confirm public visibility after the first push and verify an anonymous pull before publishing the clients.
+2. For each npm name, check existing versions, staged entries, ownership and write access. If a package does not exist, [staging a different prerelease](https://docs.npmjs.com/staged-publishing/) creates a public placeholder. Check the placeholder and keep that entry pending. The RC version itself must be free. Rejecting the last staged entry before a first publication previously removed the placeholder.
+3. Configure [trusted publishing](https://docs.npmjs.com/trusted-publishers/) separately for `backbricks` and `@backbricks/sdk`. Select GitHub Actions, owner `backbricks`, repository `backbricks`, workflow `release.yml`, and leave the environment blank. Allow direct publishing. npm also enables staging. Leave separate dist-tag management disabled. Verify both connections and complete the first trusted publish within two days.
 4. Make sure the maintainer who will create the Git tag can sign it. [GitHub signing keys](https://docs.github.com/en/authentication/managing-commit-signature-verification)
 
 ## Review and rehearse
 
-Review the release PR and confirm the test fix in [PR #33](https://github.com/nolliebigspin/backbricks/pull/33) is on `main`. After merge, check CI on the exact release commit and rehearse it with publication disabled. If `main` advances, confirm the run used the intended commit before tagging.
+Review the release PR and confirm the test fix in [PR #33](https://github.com/backbricks/backbricks/pull/33) is on `main`. After merge, check CI on the exact release commit and rehearse it with publication disabled. If `main` advances, confirm the run used the intended commit before tagging.
 
 ```sh
 git fetch origin main
@@ -28,26 +28,26 @@ gh workflow run release.yml --ref main -f push=false -f publish_npm=false
 gh run list --workflow release.yml --commit "$release_commit" --limit 5
 ```
 
-Open the run for `release_commit` and wait for the download preparation and Docker jobs to succeed. The workflow packages both npm tarballs, installs them in an empty directory, builds the image, and runs the production recovery and upgrade scenario. Its downloads are available as the `backbricks-1.0.0-rc.0` Actions artifact. To prepare those downloads locally, use `bun run release:prepare` from the checkout. It writes `dist/release/1.0.0-rc.0`.
+Open the run for `release_commit` and wait for the download preparation and Docker jobs to succeed. The workflow packages both npm tarballs, installs them in an empty directory, builds the image, and runs the production recovery and upgrade scenario. Its downloads are available as the `backbricks-1.0.0-rc.1` Actions artifact. To prepare those downloads locally, use `bun run release:prepare` from the checkout. It writes `dist/release/1.0.0-rc.1`.
 
 ## Publish
 
 Create the signed tag on the rehearsed commit. The tag push starts the GHCR job.
 
 ```sh
-version=1.0.0-rc.0
+version=1.0.0-rc.1
 tag="v$version"
 git tag -s "$tag" "$release_commit" -m "Backbricks $tag"
 git push origin "refs/tags/$tag"
 gh run list --workflow release.yml --commit "$release_commit" --event push --limit 5
 ```
 
-Wait for the image job and its signed provenance to succeed. Verify the image against the reviewed commit. When the npm credentials are ready, dispatch publication on the same tag.
+Wait for the image job and its signed provenance to succeed. Verify the image against the reviewed commit. When both trusted publishers are verified, dispatch publication on the same tag.
 
 ```sh
-docker pull --platform linux/amd64 "ghcr.io/nolliebigspin/backbricks:$version"
-gh attestation verify "oci://ghcr.io/nolliebigspin/backbricks:$version" \
-  --repo nolliebigspin/backbricks --source-digest "$release_commit"
+docker pull --platform linux/amd64 "ghcr.io/backbricks/backbricks:$version"
+gh attestation verify "oci://ghcr.io/backbricks/backbricks:$version" \
+  --repo backbricks/backbricks --source-digest "$release_commit"
 gh workflow run release.yml --ref "$tag" -f push=false -f publish_npm=true
 gh run list --workflow release.yml --commit "$release_commit" --event workflow_dispatch --limit 5
 ```
@@ -71,7 +71,9 @@ npm view "backbricks@$version" dist.attestations --json
 npm view "@backbricks/sdk@$version" dist.attestations --json
 ```
 
-Download the verified artifact from the successful npm workflow run. Set `npm_run` to its run ID. Run these commands from the repository root to use the [release notes](v1.0.0-rc.0.md) from the reviewed commit.
+After both RC versions pass verification, review any pending beta entries. With maintainer approval, reject only the matching beta entries and recheck the RC versions and trusted publishers.
+
+Download the verified artifact from the successful npm workflow run. Set `npm_run` to its run ID. Run these commands from the repository root to use the [release notes](v1.0.0-rc.1.md) from the reviewed commit.
 
 ```sh
 downloads="$(mktemp -d)"

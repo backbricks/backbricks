@@ -7,7 +7,7 @@ Use the CLI to configure forms, upload areas, and review collections as code. Yo
 
 ## Install the preview tools
 
-Before publication, use the source build below. Once the [release candidate](https://github.com/nolliebigspin/backbricks/releases) is available on npm, install both packages from your website project and skip the source build.
+Before publication, use the source build below. Once the [release candidate](https://github.com/backbricks/backbricks/releases) is available on npm, install both packages from your website project and skip the source build.
 
 ```sh
 npm install @backbricks/sdk@next
@@ -17,7 +17,7 @@ npx backbricks --help
 
 ### Build from source
 
-The CLI and SDK are available to build from source. On a development machine with Bun and Node.js 20 or newer, run these commands from the Backbricks checkout. The [packaging script](https://github.com/nolliebigspin/backbricks/blob/main/scripts/release/package-clients.ts) creates local tarballs.
+The CLI and SDK are available to build from source. On a development machine with Bun and Node.js 20 or newer, run these commands from the Backbricks checkout. The [packaging script](https://github.com/backbricks/backbricks/blob/main/scripts/release/package-clients.ts) creates local tarballs.
 
 ```sh
 bun install --frozen-lockfile
@@ -92,4 +92,4 @@ npx backbricks --base-url "$URL" --project "$PROJECT" admin run uploads.files.do
 
 Run `npx backbricks --base-url "$URL" session login` interactively with your verified dashboard account. Pass `--session` to an admin command and `--organization` when the command needs an organization. See `admin list --json` for current operations, required roles, and scopes. Use `session logout` to revoke the stored session.
 
-The [administration guide](https://github.com/nolliebigspin/backbricks/blob/main/packages/cli/ADMIN.md) covers key creation, private exports, and write confirmations.
+The [administration guide](https://github.com/backbricks/backbricks/blob/main/packages/cli/ADMIN.md) covers key creation, private exports, and write confirmations.

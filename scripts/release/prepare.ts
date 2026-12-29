@@ -42,7 +42,7 @@ try {
       copyFile(join(REPOSITORY_ROOT, 'deploy/compose', name), join(bundle, name)),
     ),
     copyFile(join(REPOSITORY_ROOT, 'LICENSE'), join(bundle, 'LICENSE')),
-    Bun.write(join(bundle, 'IMAGE'), `ghcr.io/nolliebigspin/backbricks:${version}\n`),
+    Bun.write(join(bundle, 'IMAGE'), `ghcr.io/backbricks/backbricks:${version}\n`),
   ]);
   await $`tar -czf ${join(scratch, archive)} -C ${scratch} ${bundleName}`;
 

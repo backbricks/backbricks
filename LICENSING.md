@@ -20,7 +20,7 @@ Copyright © 2026 The Backbricks Authors. "The Backbricks Authors" means the ind
 
 ## Contributions
 
-Contributions are accepted under the license of the part they touch, certified with the [Developer Certificate of Origin 1.1](https://developercertificate.org/) via a `Signed-off-by` line in every commit (see [CONTRIBUTING.md](CONTRIBUTING.md)). There is no CLA. Any future change to this model will be announced before it takes effect and will not apply retroactively to existing contributions.
+Contributions are accepted under the license of the part they touch. Commit sign-offs are optional (see [CONTRIBUTING.md](CONTRIBUTING.md)). There is no CLA. Any future change to this model will be announced before it takes effect and will not apply retroactively to existing contributions.
 
 ## Third-party dependencies
 
