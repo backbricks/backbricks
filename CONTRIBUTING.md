@@ -31,7 +31,7 @@ If you use a coding agent, disclose the tool in the PR and review and understand
 The product version is `@backbricks/server`. Add a [changeset](.changeset/README.md) for a user-visible change. Once a release is authorized:
 
 1. Use the source revision for that release. Run `bun run release:version` with a GitHub token that can read the repository and user metadata. Review the generated version and changelog in a pull request.
-2. Create and push a signed tag matching the server version on the approved release commit. The [Release workflow](.github/workflows/release.yml) builds, smoke-tests and publishes `ghcr.io/nolliebigspin/backbricks:<version>`. A manual run can rehearse the build without publication.
+2. Create and push a signed tag matching the server version on the approved release commit. The [Release workflow](.github/workflows/release.yml) builds, smoke-tests and publishes `ghcr.io/backbricks/backbricks:<version>`. A manual run can rehearse the build without publication.
 3. For M5 and later, package clients with `bun scripts/release/package-clients.ts <version>`. Verify clean installs and publish through the approved npm identity with provenance. Track registry access in [Q2](OPEN_QUESTIONS.md#q2).
 
 The M6 release candidate combines the unpublished Uploads, Reviews and Agent-ready changes with the production self-hosting and CLI work. Changesets is in `rc` mode. When stable 1.0 is approved, use `changeset pre exit` and `bun run release:version` to graduate the existing changesets.

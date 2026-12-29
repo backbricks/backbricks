@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nolliebigspin/backbricks.git",
+    "url": "git+https://github.com/backbricks/backbricks.git",
     "directory": "packages/sdk"
   },
   "type": "module",

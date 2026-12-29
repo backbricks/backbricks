@@ -37,14 +37,14 @@ For unscanned uploads, run the Uploads-enabled stack with `SCANNER=none` and exp
 
 ## Try the release candidate from source
 
-The `1.0.0-rc.0` candidate combines Forms, Uploads and Reviews. Until the [prerelease](https://github.com/nolliebigspin/backbricks/releases) is published, build it from this checkout with the [repository tools](CONTRIBUTING.md). Run `bun install --frozen-lockfile` and `bun run release:prepare` to create the Compose archive, SDK, CLI and checksums under `dist/release/1.0.0-rc.0/`. Use the [source image instructions](deploy/compose/README.md#build-from-a-source-checkout) to run the matching server.
+The `1.0.0-rc.1` candidate combines Forms, Uploads and Reviews. Until the [prerelease](https://github.com/backbricks/backbricks/releases) is published, build it from this checkout with the [repository tools](CONTRIBUTING.md). Run `bun install --frozen-lockfile` and `bun run release:prepare` to create the Compose archive, SDK, CLI and checksums under `dist/release/1.0.0-rc.1/`. Use the [source image instructions](deploy/compose/README.md#build-from-a-source-checkout) to run the matching server.
 
 From your website project, point `release` at that directory and install the two tarballs with Node.js 20 or newer.
 
 ```sh
-release=/path/to/backbricks/dist/release/1.0.0-rc.0
-npm install "$release/backbricks-sdk-1.0.0-rc.0.tgz"
-npm install --save-dev "$release/backbricks-1.0.0-rc.0.tgz"
+release=/path/to/backbricks/dist/release/1.0.0-rc.1
+npm install "$release/backbricks-sdk-1.0.0-rc.1.tgz"
+npm install --save-dev "$release/backbricks-1.0.0-rc.1.tgz"
 npx backbricks --help
 ```
 
