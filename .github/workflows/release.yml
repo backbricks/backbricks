@@ -158,6 +158,12 @@ jobs:
             echo '::error::Select an rc tag that matches the server version.'
             exit 1
           fi
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - name: Verify the published image before publishing clients
         env:
           GH_TOKEN: ${{ github.token }}
