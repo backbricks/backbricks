@@ -1,10 +1,10 @@
-# Ship Backbricks `1.0.0-rc.2`
+# Ship Backbricks `1.0.0-rc.3`
 
 | Artifact | Destination |
 | --- | --- |
-| Linux amd64 server, worker, dashboard, migration, and setup image | `ghcr.io/backbricks/backbricks:1.0.0-rc.2` |
-| CLI and MCP server | `backbricks@1.0.0-rc.2` on npm's `next` tag |
-| TypeScript SDK with `/admin` and `/pow` entry points | `@backbricks/sdk@1.0.0-rc.2` on npm's `next` tag |
+| Linux amd64 server, worker, dashboard, migration, and setup image | `ghcr.io/backbricks/backbricks:1.0.0-rc.3` |
+| CLI and MCP server | `backbricks@1.0.0-rc.3` on npm's `next` tag |
+| TypeScript SDK with `/admin` and `/pow` entry points | `@backbricks/sdk@1.0.0-rc.3` on npm's `next` tag |
 | Compose archive, both npm tarballs, and `SHA256SUMS` | Downloads on the GitHub prerelease |
 
 The SDK includes the generated API types it exposes. The dashboard, worker, and server share the same versioned image. The GitHub tag also identifies the matching source.
@@ -28,14 +28,14 @@ gh workflow run release.yml --ref main -f push=false -f publish_npm=false
 gh run list --workflow release.yml --commit "$release_commit" --limit 5
 ```
 
-Open the run for `release_commit` and wait for the download preparation and Docker jobs to succeed. The workflow packages both npm tarballs, installs them in an empty directory, builds the image, and runs the production recovery and upgrade scenario. Its downloads are available as the `backbricks-1.0.0-rc.2` Actions artifact. To prepare those downloads locally, use `bun run release:prepare` from the checkout. It writes `dist/release/1.0.0-rc.2`.
+Open the run for `release_commit` and wait for the download preparation and Docker jobs to succeed. The workflow packages both npm tarballs, installs them in an empty directory, builds the image, and runs the production recovery and upgrade scenario. Its downloads are available as the `backbricks-1.0.0-rc.3` Actions artifact. To prepare those downloads locally, use `bun run release:prepare` from the checkout. It writes `dist/release/1.0.0-rc.3`.
 
 ## Publish
 
 Create the signed tag on the rehearsed commit. The tag push starts the GHCR job.
 
 ```sh
-version=1.0.0-rc.2
+version=1.0.0-rc.3
 tag="v$version"
 git tag -s "$tag" "$release_commit" -m "Backbricks $tag"
 git push origin "refs/tags/$tag"
@@ -79,7 +79,7 @@ npm view "@backbricks/sdk@$version" dist.attestations --json
 
 After both RC versions pass verification, review any pending beta entries. With maintainer approval, reject only the matching beta entries and recheck the RC versions and trusted publishers.
 
-Download the verified artifact from the successful npm workflow run. Set `npm_run` to its run ID. Run these commands from the repository root to use the [release notes](v1.0.0-rc.2.md) from the reviewed commit.
+Download the verified artifact from the successful npm workflow run. Set `npm_run` to its run ID. Run these commands from the repository root to use the [release notes](v1.0.0-rc.3.md) from the reviewed commit.
 
 ```sh
 downloads="$(mktemp -d)"
