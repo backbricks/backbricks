@@ -18,8 +18,8 @@
     "@backbricks/module-forms": "workspace:*",
     "@backbricks/module-reviews": "workspace:*",
     "@backbricks/module-uploads": "workspace:*",
-    "@hono/zod-openapi": "1.6.4",
-    "hono": "4.13.23",
+    "@hono/zod-openapi": "1.7.1",
+    "hono": "5.0.6",
     "pino": "10.4.0",
     "zod": "4.6.7"
   },
