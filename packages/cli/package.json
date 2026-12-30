@@ -37,8 +37,8 @@
   },
   "dependencies": {
     "@backbricks/sdk": "workspace:*",
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "ajv": "8.20.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "ajv": "8.21.0",
     "ajv-formats": "3.0.1",
     "commander": "15.1.0",
     "zod": "4.6.7"
