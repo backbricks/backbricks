@@ -42,6 +42,34 @@ async function cli(cwd: string, args: string[], environment?: Record<string, str
   return { status, stdout, stderr };
 }
 
+test('--version prints the CLI version and exits successfully offline', async () => {
+  await directory(async (cwd) => {
+    const result = await cli(cwd, ['--version']);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toBe(`${manifest.version}\n`);
+    expect(result.stderr).toBe('');
+  });
+});
+
+test.each([
+  { args: ['--unknown'], named: '--unknown' },
+  { args: ['--unknown=private-value'], named: '--unknown' },
+  { args: ['validate', '--project'], named: '--project' },
+  { args: ['nope'], named: 'nope' },
+  { args: [`bb_sk_${'d'.repeat(32)}`], named: '[redacted]' },
+])('JSON usage errors name the invalid input: $named', async ({ args, named }) => {
+  await directory(async (cwd) => {
+    const result = await cli(cwd, ['--json', ...args]);
+    expect(result.status).toBe(2);
+    expect(result.stderr).toBe('');
+    const failure = JSON.parse(result.stdout);
+    expect(failure.code).toBe('invalid_command');
+    expect(failure.message).toContain(named);
+    expect(failure.message).toContain('backbricks --help');
+    expect(failure.message).not.toMatch(/private-value|bb_sk_|\n|^error/);
+  });
+});
+
 test('validates a configuration file offline and reports structured errors', async () => {
   await directory(async (cwd) => {
     const path = join(cwd, 'backbricks.config.json');

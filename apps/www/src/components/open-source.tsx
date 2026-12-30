@@ -7,7 +7,7 @@ import { Section } from './section.tsx';
 const options = [
   {
     title: 'Run Backbricks on your server',
-    text: 'Build the current preview from source. Production Compose supports HTTPS, first-owner setup, and encrypted backups. Run Forms alone or enable Uploads and Reviews as well.',
+    text: 'Try the release candidate on Linux amd64 with Docker Compose. Run Forms alone or enable Uploads and Reviews as well. The setup guide covers HTTPS, first-owner setup and encrypted backups.',
   },
   {
     title: 'Open-source platform and tools',
@@ -39,9 +39,16 @@ export function OpenSource() {
         <Button asChild>
           <a href="/docs/self-host">Read the self-hosting guide</a>
         </Button>
-        <ExternalLink href={links.licensing} className="text-brand underline underline-offset-4">
-          Licensing details
-        </ExternalLink>
+        {[
+          { label: 'Releases', href: links.releases },
+          { label: 'SDK on npm', href: links.sdk },
+          { label: 'CLI on npm', href: links.cli },
+          { label: 'Licensing details', href: links.licensing },
+        ].map(({ label, href }) => (
+          <ExternalLink key={href} href={href} className="text-brand underline underline-offset-4">
+            {label}
+          </ExternalLink>
+        ))}
       </div>
     </Section>
   );

@@ -1,38 +1,19 @@
 ---
 title: CLI and MCP
-description: Build the preview tools, configure a site, and administer a Backbricks project from the terminal.
+description: Install the SDK and CLI, configure a site, and administer a Backbricks project from the terminal.
 ---
 
 Use the CLI to configure forms, upload areas, and review collections as code. You can also use it to read entries, download files, moderate reviews, and perform dashboard session operations when your credential has the required permissions.
 
-## Install the preview tools
+## Install the SDK and CLI
 
-Before publication, use the source build below. Once the [release candidate](https://github.com/backbricks/backbricks/releases) is available on npm, install both packages from your website project and skip the source build.
+In your website project, install the [TypeScript SDK](https://www.npmjs.com/package/@backbricks/sdk) and the [CLI and MCP server](https://www.npmjs.com/package/backbricks) from npm using Node.js 20 or newer. The `next` tag follows the current release candidate.
 
 ```sh
 npm install @backbricks/sdk@next
 npm install --save-dev backbricks@next
 npx backbricks --help
 ```
-
-### Build from source
-
-The CLI and SDK are available to build from source. On a development machine with Bun and Node.js 20 or newer, run these commands from the Backbricks checkout. The [packaging script](https://github.com/backbricks/backbricks/blob/main/scripts/release/package-clients.ts) creates local tarballs.
-
-```sh
-bun install --frozen-lockfile
-bun scripts/release/package-clients.ts 0.0.0-local
-```
-
-From your website project, install the SDK and CLI using the paths to the generated tarballs. Use Node.js 20 or later.
-
-```sh
-npm install /path/to/backbricks/dist/clients/backbricks-sdk-0.0.0-local.tgz
-npm install --save-dev /path/to/backbricks/dist/clients/backbricks-0.0.0-local.tgz
-npx backbricks --help
-```
-
-If you only need the CLI, run `bun run --cwd packages/cli build` in the checkout. From your site directory, use `node /path/to/backbricks/packages/cli/dist/backbricks.js` in place of `npx backbricks`.
 
 ## Link a website
 
@@ -93,3 +74,22 @@ npx backbricks --base-url "$URL" --project "$PROJECT" admin run uploads.files.do
 Run `npx backbricks --base-url "$URL" session login` interactively with your verified dashboard account. Pass `--session` to an admin command and `--organization` when the command needs an organization. See `admin list --json` for current operations, required roles, and scopes. Use `session logout` to revoke the stored session.
 
 The [administration guide](https://github.com/backbricks/backbricks/blob/main/packages/cli/ADMIN.md) covers key creation, private exports, and write confirmations.
+
+## Build from source
+
+On a development machine with Bun and Node.js 20 or newer, run these commands from the Backbricks checkout. The [packaging script](https://github.com/backbricks/backbricks/blob/main/scripts/release/package-clients.ts) creates local tarballs.
+
+```sh
+bun install --frozen-lockfile
+bun scripts/release/package-clients.ts 0.0.0-local
+```
+
+From your website project, install the SDK and CLI using the paths to the generated tarballs. Use Node.js 20 or later.
+
+```sh
+npm install /path/to/backbricks/dist/clients/backbricks-sdk-0.0.0-local.tgz
+npm install --save-dev /path/to/backbricks/dist/clients/backbricks-0.0.0-local.tgz
+npx backbricks --help
+```
+
+If you only need the CLI, run `bun run --cwd packages/cli build` in the checkout. From your site directory, use `node /path/to/backbricks/packages/cli/dist/backbricks.js` in place of `npx backbricks`.

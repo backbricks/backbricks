@@ -14,4 +14,4 @@ Protected areas fail closed if scanning is unavailable. Choose an area that expl
 
 Deletion revokes access immediately. Cleanup waits for outstanding upload sessions and removes both storage keys before physical settlement. Keep the owning module, worker and storage reachable until done. [Durable erasure](../adr/0064-upload-ownership-and-durable-erasure.md)
 
-[Upload HTTP tests](../../apps/server/src/uploads.public.test.ts) · [Download tests](../../apps/server/src/uploads.downloads.test.ts) · [M3 evidence](../progress/phase-3.md) · [Approved P3 module plan](https://github.com/nolliebigspin/backbricks/blob/a9fc3188aeca064fcbb87ea63911d0d713fcf362/docs/modules/uploads.md)
+[Upload HTTP tests](../../apps/server/src/uploads.public.test.ts) · [Download tests](../../apps/server/src/uploads.downloads.test.ts) · [M3 evidence](../progress/phase-3.md) · [Approved P3 module plan](https://github.com/backbricks/backbricks/blob/a9fc3188aeca064fcbb87ea63911d0d713fcf362/docs/modules/uploads.md)

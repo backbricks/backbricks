@@ -1,6 +1,13 @@
 # Backbricks CLI
 
-The CLI runs on Node ≥ 20 and Bun. Once the candidate is published, install it in your website project with `npm install --save-dev backbricks@next`. For the source build, use the local binary below.
+```sh
+npm install --save-dev backbricks@next
+npx backbricks --help
+```
+
+Manage a Backbricks project or start its MCP server with Node.js 20+ or Bun.
+
+[CLI and MCP guide](https://backbricks.app/docs/cli) · [TypeScript SDK on npm](https://www.npmjs.com/package/@backbricks/sdk) · [GitHub](https://github.com/backbricks/backbricks)
 
 Create a project and a scoped secret in the dashboard, then provide `BACKBRICKS_SECRET_KEY` in your local environment.
 
@@ -30,4 +37,4 @@ Use `--json` for machine-readable command output. The MCP command uses JSON-RPC 
 
 For local development, build the binary with `bun run --cwd packages/cli build` and run `node packages/cli/dist/backbricks.js --help`. The first use of an environment-provided key needs an explicit API URL from `--base-url` or `BACKBRICKS_BASE_URL`. A successful explicit `init` records the destination and a fingerprint in user-local settings so subsequent commands in the linked site can use the same environment key.
 
-Use [dashboard administration](ADMIN.md) for scoped reads, private downloads and session-only operations. `backbricks deploy configure` prepares the [production Compose deployment](https://github.com/backbricks/backbricks/blob/main/deploy/compose/README.md).
+Use [dashboard administration](https://github.com/backbricks/backbricks/blob/main/packages/cli/ADMIN.md) for scoped reads, private downloads and session-only operations. `backbricks deploy configure` prepares the [production Compose deployment](https://github.com/backbricks/backbricks/blob/main/deploy/compose/README.md).

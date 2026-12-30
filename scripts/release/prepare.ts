@@ -49,7 +49,11 @@ try {
   const install = join(scratch, 'install');
   await mkdir(install);
   await $`npm --prefix ${install} install --ignore-scripts --no-audit --no-fund ${join(clients, cli)} ${join(clients, sdk)}`;
-  await $`node ${join(install, 'node_modules/backbricks/dist/backbricks.js')} --help`.quiet();
+  const binary = join(install, 'node_modules/backbricks/dist/backbricks.js');
+  await $`node ${binary} --help`.quiet();
+  const installedVersion = (await $`node ${binary} --version`.quiet()).text().trim();
+  if (installedVersion !== version)
+    throw new Error('Packed CLI version does not match the release.');
   await $`node --input-type=module -e ${"import '@backbricks/sdk'; import '@backbricks/sdk/admin'; import '@backbricks/sdk/pow';"}`
     .cwd(install)
     .quiet();

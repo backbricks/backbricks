@@ -47,7 +47,7 @@ export function FormPage({ formKey }: { formKey: string }) {
           {summary.data && (
             <p className="mb-4 text-sm text-muted-foreground">
               {t('forms.entries.summary', {
-                total: summary.data.total,
+                count: summary.data.total,
                 unread: summary.data.unread,
                 spam: summary.data.spam,
               })}

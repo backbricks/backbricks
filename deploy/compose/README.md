@@ -2,6 +2,8 @@
 
 Use an HTTPS origin and Docker Compose v2. Point the hostname at this host and allow inbound TCP 80 and 443 for Caddy. The app's direct port binds to loopback. For another TLS proxy, add `--no-tls` to configuration and set `TRUSTED_PROXIES` to that proxy's exact address in the app's Compose environment.
 
+Use a Linux amd64 server with at least 4 GB of memory when virus scanning is enabled. ClamAV alone uses about 1.7 GB. Plan for more memory if you expect heavy traffic or share the server with other apps.
+
 ## Download a release bundle
 
 For M6 and later, download `backbricks-compose-<version>.tar.gz` and `SHA256SUMS` from the matching [GitHub release](https://github.com/backbricks/backbricks/releases). Verify the archive against its entry in `SHA256SUMS`. Extract it and open a terminal in the extracted directory. Its `IMAGE` file selects the matching GHCR image. Compose pulls the pinned upstream service images for the enabled profiles.

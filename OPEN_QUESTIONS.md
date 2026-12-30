@@ -1,10 +1,10 @@
 # Maintainer decisions
 
-Resolve these at their task gates. Record approved architecture decisions in [ADRs](docs/adr/). [Historical decisions through M5](https://github.com/nolliebigspin/backbricks/blob/a9fc3188aeca064fcbb87ea63911d0d713fcf362/OPEN_QUESTIONS.md) retain prior Q and D references.
+Resolve these at their task gates. Record approved architecture decisions in [ADRs](docs/adr/). [Historical decisions through M5](https://github.com/backbricks/backbricks/blob/a9fc3188aeca064fcbb87ea63911d0d713fcf362/OPEN_QUESTIONS.md) retain prior Q and D references.
 
 ## Q2
 
-**Who owns and can publish the npm packages?** The public registry returned 404 for both `backbricks` and `@backbricks/sdk` on 2026-12-15. Both RC tarballs passed clean installs and npm publish dry runs. The maintainer still needs to confirm rights to the unscoped name and the `@backbricks` scope, then configure the [first publication](docs/releases/m6-rc.md#maintainer-settings). Close this after the registry install, integrity and provenance checks succeed.
+**Who owns and can publish the npm packages?** Proposed closure pending maintainer review. GitHub Actions published [backbricks](https://www.npmjs.com/package/backbricks) and [@backbricks/sdk](https://www.npmjs.com/package/@backbricks/sdk) through npm trusted publishing for `backbricks/backbricks` and `release.yml`. The [RC.2 verification job](https://github.com/backbricks/backbricks/actions/runs/52683599261) matched both registry SHA-512 digests to the archives, checked `next` and provenance, installed both packages in a clean directory, ran the CLI, imported all three SDK entry points and passed `npm audit signatures`.
 
 ## Q28
 

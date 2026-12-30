@@ -13,4 +13,4 @@ Public list and stats use conditional revalidation. The list checks the collecti
 
 Moderation writes return status metadata. Private details require the read policy. Actions and lifecycle changes use the tenant-scoped repositories and audit path.
 
-[Reviews HTTP tests](../../apps/server/src/reviews.test.ts) · [Lifecycle tests](../../apps/server/src/reviews.lifecycle.test.ts) · [M4 evidence](../progress/phase-4.md) · [Approved P4 module plan](https://github.com/nolliebigspin/backbricks/blob/a9fc3188aeca064fcbb87ea63911d0d713fcf362/docs/modules/reviews.md)
+[Reviews HTTP tests](../../apps/server/src/reviews.test.ts) · [Lifecycle tests](../../apps/server/src/reviews.lifecycle.test.ts) · [M4 evidence](../progress/phase-4.md) · [Approved P4 module plan](https://github.com/backbricks/backbricks/blob/a9fc3188aeca064fcbb87ea63911d0d713fcf362/docs/modules/reviews.md)

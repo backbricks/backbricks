@@ -11,6 +11,9 @@ const repoUrl = 'https://github.com/backbricks/backbricks';
 
 export const links = {
   repo: repoUrl,
+  releases: `${repoUrl}/releases`,
+  sdk: 'https://www.npmjs.com/package/@backbricks/sdk',
+  cli: 'https://www.npmjs.com/package/backbricks',
   architecture: `${repoUrl}/blob/main/docs/ARCHITECTURE.md`,
   roadmap: `${repoUrl}/blob/main/docs/MILESTONES.md`,
   modules: `${repoUrl}/blob/main/docs/MODULES.md`,
@@ -24,7 +27,7 @@ export const site = {
   description:
     'Open-source backend for website forms, file uploads and reviews. AI coding agents wire it in; site owners manage entries in a dashboard. Free to self-host.',
   tagline: 'Backend bricks for any website.',
-  status: 'Developer preview',
+  status: 'Release candidate',
   locale: 'en_US',
 } as const;
 
@@ -54,7 +57,7 @@ export type Brick = {
   forOwner: string;
 };
 
-/** The modules available when self-hosting from source (README "What it does"). */
+/** Modules included in the self-hosted release candidate. */
 export const bricks: readonly Brick[] = [
   {
     name: 'Forms',
@@ -110,7 +113,7 @@ export const faq: readonly FaqItem[] = [
   {
     question: 'Can I use Backbricks today?',
     answer:
-      'Yes. Build the developer preview from source to self-host Forms, Uploads and Reviews. The packaged v0.1.0 release includes Forms. APIs may still change before 1.0.',
+      'Yes. The release candidate includes Forms, private Uploads and Reviews. Try the Docker Compose bundle on Linux amd64 and install the SDK and CLI from npm. APIs may still change before 1.0.',
   },
   {
     question: 'Do I need an AI coding agent?',
@@ -153,6 +156,8 @@ export const footerLinks = [
   { label: 'Docs', href: '/docs' },
   { label: 'API reference', href: '/docs/api' },
   { label: 'GitHub', href: links.repo },
+  { label: 'SDK on npm', href: links.sdk },
+  { label: 'CLI on npm', href: links.cli },
   { label: 'Roadmap', href: links.roadmap },
   { label: 'Architecture', href: links.architecture },
   { label: 'Imprint', href: '/imprint' },

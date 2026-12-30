@@ -42,7 +42,13 @@ git push origin "refs/tags/$tag"
 gh run list --workflow release.yml --commit "$release_commit" --event push --limit 5
 ```
 
-Wait for the image job and its signed provenance to succeed. Verify the image against the reviewed commit. The [GitHub CLI](https://cli.github.com/manual/gh_attestation_verify) requires Docker authentication to GHCR for OCI verification, even when anonymous pulls work. The npm jobs sign in with the runner identity and read-only package access before verifying the image. When both trusted publishers are verified, dispatch publication on the same tag.
+Wait for the image job and its signed provenance to succeed. Before signing in to GHCR, run the anonymous check below with Bash, curl and jq. It requests an anonymous pull token and requires HTTP 200 for the exact release manifest. Both npm jobs run the same check before Docker login. If it fails, stop and check the version and [package visibility](https://github.com/orgs/backbricks/packages/container/package/backbricks) under **Package settings → Change visibility**. A maintainer must make the package public before publication.
+
+```sh
+bash scripts/release/check-public-image.sh "$version"
+```
+
+Verify the image against the reviewed commit. The [GitHub CLI](https://cli.github.com/manual/gh_attestation_verify) requires Docker authentication to GHCR for OCI verification, even when anonymous pulls work. The npm jobs sign in with the runner identity and read-only package access before verifying the image. When both trusted publishers are verified, dispatch publication on the same tag.
 
 ```sh
 docker pull --platform linux/amd64 "ghcr.io/backbricks/backbricks:$version"

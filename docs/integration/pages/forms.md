@@ -7,7 +7,7 @@ Create a form in **Inbox** using the **Contact form** template. Set the form key
 
 ## Submit with the SDK
 
-[Install the SDK from source](/docs/cli#install-the-preview-tools). Use the publishable key in browser code. The SDK handles the form's browser check and sends a JSON submission.
+[Install the SDK](/docs/cli#install-the-sdk-and-cli) with `npm install @backbricks/sdk@next`. Use the publishable key in browser code. The SDK handles the form's browser check and sends a JSON submission.
 
 ```ts
 import { BackbricksError, createClient } from '@backbricks/sdk';

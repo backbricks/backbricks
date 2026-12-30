@@ -26,6 +26,7 @@ import {
   type TargetOptions,
 } from './target.ts';
 import { validInstanceKey } from './validation.ts';
+import { version } from './version.ts';
 
 type GlobalOptions = TargetOptions & { json?: boolean; yes?: boolean };
 
@@ -52,10 +53,21 @@ function print(value: object, json: boolean, output: Writable = stdout) {
   output.write(`${redact(text)}\n`);
 }
 
+/** Name the rejected input on one line, without a value passed as `--option=value`. */
+function usageMessage(error: CommanderError) {
+  const reason = redact(error.message)
+    .replace(/^error: /, '')
+    .replace(/(--[\w-]+)=[^']*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .replace(/\.$/, '');
+  return `Invalid command or options: ${reason}. See backbricks --help.`;
+}
+
 async function main(args: string[]) {
   const root = cwd();
   const program = new Command()
     .name('backbricks')
+    .version(version)
     .description('Manage a Backbricks integration.')
     .option('--base-url <url>', 'Backbricks deployment URL')
     .option('--project <id>', 'project ID')
@@ -237,7 +249,7 @@ async function main(args: string[]) {
       error instanceof CliError
         ? error
         : error instanceof CommanderError
-          ? new CliError('invalid_command', 'Invalid command or options. See backbricks --help.')
+          ? new CliError('invalid_command', usageMessage(error))
           : new CliError(
               'operation_failed',
               'The operation could not complete. Check your local files and connection.',

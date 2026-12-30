@@ -13,9 +13,9 @@ describe('llms.txt', () => {
     expect(summary).toBe(`> ${site.description}`);
   });
 
-  test('describes all three bricks as self-hostable in the developer preview', () => {
+  test('describes all three bricks as self-hostable in the release candidate', () => {
     for (const brick of bricks) expect(text).toContain(`**${brick.name}** (Self-hostable)`);
-    expect(text).toContain(`Status: ${site.status}.`);
+    expect(text).toContain('Status: Release candidate.');
   });
 
   test('includes every FAQ answer and project link', () => {

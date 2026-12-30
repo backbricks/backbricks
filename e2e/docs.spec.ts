@@ -1,7 +1,16 @@
 import { fileURLToPath } from 'node:url';
 
+import type { Locator } from '@playwright/test';
+
 import { expect, test } from './fixtures.ts';
 import { serveStaticBuild } from './static-build.ts';
+
+async function expectPackageLinks(section: Locator) {
+  await expect(section.locator('a[href="https://www.npmjs.com/package/backbricks"]')).toBeVisible();
+  await expect(
+    section.locator('a[href="https://www.npmjs.com/package/@backbricks/sdk"]'),
+  ).toBeVisible();
+}
 
 test('production docs expose the API reference and the canonical artifacts', async ({
   browser,
@@ -56,6 +65,9 @@ test('production docs expose the API reference and the canonical artifacts', asy
     expect(await schema.json()).toMatchObject({
       $id: 'https://backbricks.app/schema/config.v1.json',
     });
+    await page.goto(`${site.url}/docs/cli#install-the-sdk-and-cli`);
+    await expect(page.locator('#install-the-sdk-and-cli')).toBeInViewport();
+    await expectPackageLinks(page.locator('main'));
     const agents = await context.request.get(`${site.url}/llms-full.txt`);
     expect(await agents.text()).toContain('backbricks doctor');
   } finally {
@@ -71,6 +83,13 @@ test('docs follow the site palette, support manual themes and contain long examp
   const page = await browser.newPage({ colorScheme: 'light' });
   try {
     await page.goto(site.url);
+    const selfHost = page.locator('#open-source');
+    await expect(selfHost.locator('a[href="/docs/self-host"]')).toBeVisible();
+    await expect(
+      selfHost.locator('a[href="https://github.com/backbricks/backbricks/releases"]'),
+    ).toBeVisible();
+    await expectPackageLinks(selfHost);
+    await expectPackageLinks(page.locator('footer'));
     const palette = () =>
       page.evaluate(`({
         background: getComputedStyle(document.body).backgroundColor,

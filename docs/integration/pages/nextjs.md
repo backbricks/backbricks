@@ -3,7 +3,7 @@ title: Next.js quickstart
 description: Connect a Next.js App Router site with Backbricks.
 ---
 
-[Install the preview SDK and CLI](/docs/cli#install-the-preview-tools). From your App Router project, [link the website](/docs/cli#link-a-website) with `init --framework nextjs`. Start Next.js after `init` writes `NEXT_PUBLIC_BACKBRICKS_KEY` and `NEXT_PUBLIC_BACKBRICKS_URL` to `.env.local`.
+[Install the SDK and CLI](/docs/cli#install-the-sdk-and-cli). From your App Router project, [link the website](/docs/cli#link-a-website) with `init --framework nextjs`. Start Next.js after `init` writes `NEXT_PUBLIC_BACKBRICKS_KEY` and `NEXT_PUBLIC_BACKBRICKS_URL` to `.env.local`.
 
 ```ts
 import { createClient } from '@backbricks/sdk';

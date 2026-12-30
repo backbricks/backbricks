@@ -3,6 +3,18 @@
   "version": "0.0.0",
   "private": true,
   "description": "Backbricks CLI and MCP server",
+  "keywords": [
+    "backbricks",
+    "cli",
+    "file-upload",
+    "forms",
+    "mcp",
+    "reviews"
+  ],
+  "homepage": "https://backbricks.app/docs/cli",
+  "bugs": {
+    "url": "https://github.com/backbricks/backbricks/issues"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",

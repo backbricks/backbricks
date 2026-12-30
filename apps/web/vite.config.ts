@@ -22,5 +22,10 @@ export default defineConfig({
       '/readyz': apiUrl,
     },
   },
-  build: { outDir: 'dist', emptyOutDir: true },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    // The server's Content-Security-Policy blocks data: fonts, so keep small subsets as files.
+    assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
+  },
 });
