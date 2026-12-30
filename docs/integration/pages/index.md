@@ -7,7 +7,7 @@ Backbricks handles submissions, private files, and reviews behind your own websi
 
 ## Connect your first website
 
-1. [Run Backbricks with Docker Compose](/docs/self-host) or get the URL of an existing deployment. The current source build supports all three modules. The published `0.1.0` image supports Forms.
+1. [Run Backbricks with Docker Compose](/docs/self-host) or get the URL of an existing deployment. The release candidate includes Forms, private Uploads and Reviews.
 2. In the dashboard, create an organization and a project. In **Allowed websites**, add your site's exact origin, including the port for local development. For example, add `http://localhost:4321` for a site served at that address.
 3. Create a publishable key under **Access keys**. Copy it and your deployment URL from the dashboard when you connect your website.
 4. [Send a test form entry](/docs/forms) and open it under **Entries** in the dashboard.

@@ -26,6 +26,7 @@ import {
   type TargetOptions,
 } from './target.ts';
 import { validInstanceKey } from './validation.ts';
+import { version } from './version.ts';
 
 type GlobalOptions = TargetOptions & { json?: boolean; yes?: boolean };
 
@@ -56,6 +57,7 @@ async function main(args: string[]) {
   const root = cwd();
   const program = new Command()
     .name('backbricks')
+    .version(version)
     .description('Manage a Backbricks integration.')
     .option('--base-url <url>', 'Backbricks deployment URL')
     .option('--project <id>', 'project ID')

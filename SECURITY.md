@@ -20,6 +20,7 @@ Please include affected version/commit, a description, reproduction steps and th
 | Version | Supported |
 |---|---|
 | Latest minor of the current major | ✅ |
+| Release candidates (`-rc.N`) | Latest candidate only |
 | Pre-1.0 developer previews (`0.x`) | Latest release only |
 
 ## Scope

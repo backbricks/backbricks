@@ -1,6 +1,6 @@
 name: Release
 
-# A pushed version tag (`v0.1.0`) builds, smoke-tests and publishes the image to
+# A pushed version tag builds, smoke-tests and publishes the image to
 # ghcr.io/backbricks/backbricks (Q3, D50). The maintainer creates and pushes the signed tag.
 # A manual run builds and smoke-tests the same image and pushes only when asked to.
 on:
@@ -158,6 +158,10 @@ jobs:
             echo '::error::Select an rc tag that matches the server version.'
             exit 1
           fi
+      - name: Check anonymous access to the release image
+        env:
+          VERSION: ${{ needs.artifacts.outputs.version }}
+        run: bash scripts/release/check-public-image.sh "$VERSION"
       - name: Log in to GHCR
         uses: docker/login-action@v4
         with:

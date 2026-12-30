@@ -634,7 +634,7 @@ AGPL-3.0-only for `apps/*`, `packages/{core,db,auth,adapters,modules,ui,api-cont
 
 ### G.4 Self-hosting (Docker Compose)
 
-Use the [production Compose runbook](../deploy/compose/README.md) to deploy from source. The [preview image instructions](../README.md#run-the-preview-image) install the last published image.
+Use the [release bundle](https://github.com/backbricks/backbricks/releases/tag/v1.0.0-rc.2) for Linux amd64 and the [production Compose runbook](../deploy/compose/README.md) for configuration, deployment and recovery.
 
 Services: `caddy` (TLS, routes the app and, if needed, the storage domain), `app` (`serve`), `worker`, `migrate` (one-shot), `postgres:18`, `garage` (profile `storage`), `clamav` (profile `scan`), `backup` (profile `backup`, `pg_dump` + `restic`).
 

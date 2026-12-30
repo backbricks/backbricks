@@ -14,4 +14,4 @@ Native HTML uses configured origin-checked redirects. JSON submissions use the s
 
 Protected data follows the declared route policy. CSV export is audited and session-authorized. Retention, subject erasure and entry deletion use the module lifecycle and release owning files through the capability. [CSV decision](../adr/0058-audited-paged-csv-exports.md) · [Erasure decision](../adr/0057-forms-data-mutations-and-batched-erasure.md)
 
-[Forms HTTP tests](../../apps/server/src/forms.public.test.ts) · [HTML tests](../../apps/server/src/forms.html.test.ts) · [M2 evidence](../progress/phase-2.md) · [Approved P2 module plan](https://github.com/nolliebigspin/backbricks/blob/a9fc3188aeca064fcbb87ea63911d0d713fcf362/docs/modules/forms.md)
+[Forms HTTP tests](../../apps/server/src/forms.public.test.ts) · [HTML tests](../../apps/server/src/forms.html.test.ts) · [M2 evidence](../progress/phase-2.md) · [Approved P2 module plan](https://github.com/backbricks/backbricks/blob/a9fc3188aeca064fcbb87ea63911d0d713fcf362/docs/modules/forms.md)

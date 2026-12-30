@@ -2,6 +2,8 @@
 
 Backbricks provides headless Forms, private Uploads, and Reviews for any website. Build the frontend with the API, TypeScript SDK, CLI or MCP. Site owners manage submissions, attachments and moderation in a dashboard.
 
+[TypeScript SDK on npm](https://www.npmjs.com/package/@backbricks/sdk) · [CLI and MCP on npm](https://www.npmjs.com/package/backbricks) · [Releases](https://github.com/backbricks/backbricks/releases) · [Documentation](https://backbricks.app/docs)
+
 See [milestones](docs/MILESTONES.md) for the current source and release status. The self-hosted platform comes first. Managed EU cloud is planned after 1.0.
 
 | Module | Website integration | Dashboard |
@@ -9,6 +11,20 @@ See [milestones](docs/MILESTONES.md) for the current source and release status. 
 | Forms | JSON or native HTML submissions with validation and spam protection | Inbox, notifications, CSV and retention |
 | Uploads | Direct uploads with content checks and optional malware scanning | Private downloads, deletions and storage usage |
 | Reviews | Submit reviews and read published ratings | Moderation, publishing and statistics |
+
+## Try the release candidate
+
+[Backbricks 1.0.0-rc.2](https://github.com/backbricks/backbricks/releases/tag/v1.0.0-rc.2) is a release candidate for Linux amd64. It includes Forms, private Uploads and Reviews. Use a test deployment before upgrading a live site.
+
+Download `backbricks-compose-1.0.0-rc.2.tar.gz` and `SHA256SUMS` from the release. Verify the archive using the release instructions, extract it and follow the [Compose runbook](deploy/compose/README.md).
+
+Install the SDK and CLI from your website project with Node.js 20 or newer. The `next` tag follows the latest release candidate.
+
+```sh
+npm install @backbricks/sdk@next
+npm install --save-dev backbricks@next
+npx backbricks --help
+```
 
 ## Try locally with Docker
 
@@ -35,33 +51,9 @@ BACKBRICKS_MODULES=forms,uploads SCANNER=clamav docker compose --profile storage
 
 For unscanned uploads, run the Uploads-enabled stack with `SCANNER=none` and explicitly choose an unscanned upload area. A protected area fails closed if scanning is unavailable. The dashboard proxies the API on the development `PUBLIC_URL` (`http://localhost:5173`). See [Compose](compose.yaml) for ports and [storage setup](docs/storage-contracts.md) for browser origins and provider checks.
 
-## Try the release candidate from source
-
-The `1.0.0-rc.2` candidate combines Forms, Uploads and Reviews. Until the [prerelease](https://github.com/backbricks/backbricks/releases) is published, build it from this checkout with the [repository tools](CONTRIBUTING.md). Run `bun install --frozen-lockfile` and `bun run release:prepare` to create the Compose archive, SDK, CLI and checksums under `dist/release/1.0.0-rc.2/`. Use the [source image instructions](deploy/compose/README.md#build-from-a-source-checkout) to run the matching server.
-
-From your website project, point `release` at that directory and install the two tarballs with Node.js 20 or newer.
-
-```sh
-release=/path/to/backbricks/dist/release/1.0.0-rc.2
-npm install "$release/backbricks-sdk-1.0.0-rc.2.tgz"
-npm install --save-dev "$release/backbricks-1.0.0-rc.2.tgz"
-npx backbricks --help
-```
-
-## Run the preview image
-
-The published 0.1.0 image serves Forms. Use [`.env.example`](.env.example) to configure PostgreSQL, `BACKBRICKS_MODULES=forms`, a unique `APP_SECRET` and an HTTPS `PUBLIC_URL`.
-
-```sh
-docker run --rm --env-file .env ghcr.io/nolliebigspin/backbricks:0.1.0 migrate
-docker run -d --env-file .env -p 3000:3000 ghcr.io/nolliebigspin/backbricks:0.1.0 all
-```
-
-For this published preview image, use `SIGNUP_POLICY=open` to create and verify the first owner account, then switch back to `invite_only`. The verified target is Linux amd64. See [deployment architecture](docs/ARCHITECTURE.md#g4-self-hosting-docker-compose) and [storage operations](docs/storage-contracts.md#operations).
-
-For all three modules, run the local Compose preview above. The [source deployment runbook](deploy/compose/README.md) covers the pre-release production setup, including TLS, first-owner setup and backups.
-
 ## Contribute
+
+To build from source, follow the [development setup](CONTRIBUTING.md) and run `bun run release:prepare` to package the clients and Compose bundle. [Build the server image](deploy/compose/README.md#build-from-a-source-checkout)
 
 - [Contributor workflow](CONTRIBUTING.md) covers setup, tests, contributions and releases. [AGENTS.md](AGENTS.md) gives coding agents the repository rules.
 - [Architecture](docs/ARCHITECTURE.md), [module catalog](docs/MODULES.md) and [ADRs](docs/adr/) explain the system.

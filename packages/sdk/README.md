@@ -1,8 +1,12 @@
 # @backbricks/sdk
 
-TypeScript SDK for browsers, Node ≥ 20 and Bun (MIT). The website client has no runtime dependencies. The admin client uses `openapi-fetch`.
+```sh
+npm install @backbricks/sdk@next
+```
 
-Once the candidate is published, install it with `npm install @backbricks/sdk@next`. To try the SDK before publication, [build the preview tools from source](https://backbricks.app/docs/cli#install-the-preview-tools).
+TypeScript SDK for browsers, Node.js 20+ and Bun (MIT). The website client has no runtime dependencies. The admin client uses `openapi-fetch`.
+
+[Installation guide](https://backbricks.app/docs/cli#install-the-sdk-and-cli) · [CLI and MCP on npm](https://www.npmjs.com/package/backbricks) · [GitHub](https://github.com/backbricks/backbricks)
 
 ```ts
 import { BackbricksError, createClient } from '@backbricks/sdk';
@@ -27,7 +31,7 @@ Pass exactly one key to `createClient`. It throws a `TypeError` before sending a
 - **Secret keys** (`secretKey: process.env.BACKBRICKS_SECRET_KEY`) are for your server only and skip proof-of-work. The server rejects them from websites.
 - `forms.submit(key, data, { idempotencyKey, honeypot, signal })` returns `{ id }`, or `{ accepted: true }` when the server dropped the entry as spam.
 - Server, network and upload failures throw `BackbricksError` with `code`, `status`, `fieldErrors` and `requestId` (`network_error` when no response arrived).
-- `backbricks codegen` (M5) types form submissions and explicit upload MIME choices by augmenting `BackbricksSchema`.
+- `backbricks codegen` types form submissions and explicit upload MIME choices by augmenting `BackbricksSchema`.
 
 The typed management client is `@backbricks/sdk/admin`.
 

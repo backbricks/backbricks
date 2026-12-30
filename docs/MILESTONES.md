@@ -1,6 +1,6 @@
 # Milestones
 
-**Current source** — M6 implementation merged in [PR #24](https://github.com/nolliebigspin/backbricks/pull/24). **Latest published image** — [v0.1.0](https://github.com/nolliebigspin/backbricks/tree/v0.1.0). **Next** — verify and publish the M6 candidate in [PLAN.md](../PLAN.md).
+**Release candidate** — [v1.0.0-rc.2](https://github.com/backbricks/backbricks/releases/tag/v1.0.0-rc.2) includes the Compose bundle and both npm clients. **Latest image** — `ghcr.io/backbricks/backbricks:1.0.0-rc.2` (Linux amd64). [Remaining checks](../PLAN.md)
 
 The open-source track ends with a production-ready self-hosted 1.0. Managed cloud work follows. Preview minors may change internal config and database schemas with migration notes. Keep the public `/v1` API additive, config versioned and migrations forward-only. [Release process](../CONTRIBUTING.md#releasing-maintainers)
 
@@ -8,31 +8,31 @@ The open-source track ends with a production-ready self-hosted 1.0. Managed clou
 
 ### M0 · Foundation
 
-Merged in [PR #4](https://github.com/nolliebigspin/backbricks/pull/4). Workspaces, CI, Compose development, database migrations and image roles. [Evidence](progress/phase-0.md)
+Merged in [PR #4](https://github.com/backbricks/backbricks/pull/4). Workspaces, CI, Compose development, database migrations and image roles. [Evidence](progress/phase-0.md)
 
 ### M1 · Platform Core
 
-Merged in [PR #6](https://github.com/nolliebigspin/backbricks/pull/6). Authentication, organizations, project keys, tenant-scoped repositories, config revisions, OpenAPI, audit, workers and the dashboard shell. [Evidence](progress/phase-1.md) · [Review](progress/review-phase-1.md)
+Merged in [PR #6](https://github.com/backbricks/backbricks/pull/6). Authentication, organizations, project keys, tenant-scoped repositories, config revisions, OpenAPI, audit, workers and the dashboard shell. [Evidence](progress/phase-1.md) · [Review](progress/review-phase-1.md)
 
 ### M2 · Forms → `v0.1.0` (developer preview)
 
-Merged in [PR #10](https://github.com/nolliebigspin/backbricks/pull/10) and published via [PR #13](https://github.com/nolliebigspin/backbricks/pull/13). Public JSON and HTML submissions, dashboard inbox, CSV, notifications, expiry and privacy workflows. [Evidence](progress/phase-2.md) · [Image publishing run](https://github.com/nolliebigspin/backbricks/actions/runs/43704367449)
+Merged in [PR #10](https://github.com/backbricks/backbricks/pull/10) and published via [PR #13](https://github.com/backbricks/backbricks/pull/13). Public JSON and HTML submissions, dashboard inbox, CSV, notifications, expiry and privacy workflows. [Evidence](progress/phase-2.md) · [Image publishing run](https://github.com/backbricks/backbricks/actions/runs/43704367449)
 
 ### M3 · Uploads → `v0.2.0`
 
-Merged in [PR #14](https://github.com/nolliebigspin/backbricks/pull/14). Server-finalized direct uploads, copy-then-scan, form attachments, private downloads and durable cleanup. Included in the M6 release candidate. [Evidence](progress/phase-3.md)
+Merged in [PR #14](https://github.com/backbricks/backbricks/pull/14). Server-finalized direct uploads, copy-then-scan, form attachments, private downloads and durable cleanup. Included in the M6 release candidate. [Evidence](progress/phase-3.md)
 
 ### M4 · Reviews → `v0.3.0`
 
-Merged in [PR #19](https://github.com/nolliebigspin/backbricks/pull/19). Private submissions and moderation, published reads with field allowlisting and ETags, ratings and retention. Included in the M6 release candidate. [Evidence](progress/phase-4.md)
+Merged in [PR #19](https://github.com/backbricks/backbricks/pull/19). Private submissions and moderation, published reads with field allowlisting and ETags, ratings and retention. Included in the M6 release candidate. [Evidence](progress/phase-4.md)
 
 ### M5 · Agent-ready → `v0.4.0`
 
-Merged in [PR #20](https://github.com/nolliebigspin/backbricks/pull/20). Config-as-code CLI, scoped stdio MCP, packaged SDK/admin client, dashboard connection wizard, Starlight docs and examples. Scenario A passed in CI. Local acceptance also proved a real Claude Code MCP write, Node/Bun installation of both tarballs, and an SDK browser root of 4,528 gzip bytes. The M6 release candidate includes the client packages. Public npm publication is pending. [Evidence](progress/phase-5.md)
+Merged in [PR #20](https://github.com/backbricks/backbricks/pull/20). Config-as-code CLI, scoped stdio MCP, packaged SDK/admin client, dashboard connection wizard, Starlight docs and examples. Scenario A passed in CI. Local acceptance also proved a real Claude Code MCP write, Node/Bun installation of both tarballs, and an SDK browser root of 4,528 gzip bytes. The [SDK](https://www.npmjs.com/package/@backbricks/sdk) and [CLI](https://www.npmjs.com/package/backbricks) are available on npm under `next`. [Evidence](progress/phase-5.md)
 
 ### M6 · Open Source 1.0 → `v1.0.0`
 
-**Status** — The [P6 implementation](progress/phase-6.md) is merged, including a green Scenario C run for production recovery and upgrades. The maintainer approved the `v1.0.0-rc.0` release candidate from current source. It combines the three unpublished preview milestones. Stable `v1.0.0` remains subject to the product documentation and dashboard UI review. [Open release decisions](../OPEN_QUESTIONS.md)
+**Status** — The [P6 implementation](progress/phase-6.md) is merged, including a green Scenario C run for production recovery and upgrades. The [1.0.0-rc.2 release candidate](https://github.com/backbricks/backbricks/releases/tag/v1.0.0-rc.2) combines Forms, Uploads and Reviews. P6.7rc remains open until a fresh Docker-only deployment passes. Stable 1.0 also requires the product documentation and dashboard UI review. [Open release decisions](../OPEN_QUESTIONS.md)
 
 **Exit criteria**
 

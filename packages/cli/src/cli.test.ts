@@ -42,6 +42,15 @@ async function cli(cwd: string, args: string[], environment?: Record<string, str
   return { status, stdout, stderr };
 }
 
+test('--version prints the CLI version and exits successfully offline', async () => {
+  await directory(async (cwd) => {
+    const result = await cli(cwd, ['--version']);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toBe(`${manifest.version}\n`);
+    expect(result.stderr).toBe('');
+  });
+});
+
 test('validates a configuration file offline and reports structured errors', async () => {
   await directory(async (cwd) => {
     const path = join(cwd, 'backbricks.config.json');

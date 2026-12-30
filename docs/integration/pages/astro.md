@@ -3,7 +3,7 @@ title: Astro quickstart
 description: Connect an Astro site with Backbricks.
 ---
 
-[Install the preview SDK and CLI](/docs/cli#install-the-preview-tools). From your Astro project, [link the website](/docs/cli#link-a-website) with `init --framework astro`. Start Astro after `init` writes `PUBLIC_BACKBRICKS_URL` and `PUBLIC_BACKBRICKS_KEY` to `.env.local`.
+[Install the SDK and CLI](/docs/cli#install-the-sdk-and-cli). From your Astro project, [link the website](/docs/cli#link-a-website) with `init --framework astro`. Start Astro after `init` writes `PUBLIC_BACKBRICKS_URL` and `PUBLIC_BACKBRICKS_KEY` to `.env.local`.
 
 Create the browser client inside a bundled `<script>` in your `.astro` component.
 
