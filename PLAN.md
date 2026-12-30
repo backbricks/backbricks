@@ -4,7 +4,7 @@
 
 ## Next work
 
-- Install the published Compose bundle on a clean Docker-only Linux amd64 host. Review the [Q2 closure proposal](OPEN_QUESTIONS.md#q2).
+- Review the [Q2 closure proposal](OPEN_QUESTIONS.md#q2).
 - Review the [M6 implementation and acceptance evidence](docs/progress/phase-6.md) and walk the first-run dashboard workflows before approving stable 1.0. The dashboard-session decision is recorded in [Q28](OPEN_QUESTIONS.md#q28).
 
 ## P6 · Open Source 1.0
@@ -27,10 +27,10 @@
 - [x] **P6.6a · Model and test deployment threats (5 h)** (depends on P6.1–P6.3) — Record threats for auth, browser, proxy, storage and workers. Prove security headers, CSP, login limits and read-only/non-root runtime. Record the base-image decision and verify the reporting path.
 - [x] **P6.6b · Review dependency and runtime security (4 h)** (depends on P6.6a) — Review audit findings against shipped surfaces and record actionable fixes. Verify package licenses, runtime versions and production image contents.
 - [x] **P6.7a · First-release metadata and checks (5 h)** (depends on P6.5–P6.6) — Verify SPDX/license checks, changelog, GHCR image and reproducible SDK/CLI packaging. Keep legal and registry approvals visible in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
-- [ ] **P6.7rc · Publish and verify the M6 release candidate** — [v1.0.0-rc.2](https://github.com/backbricks/backbricks/releases/tag/v1.0.0-rc.2) · [Release checklist](docs/releases/m6-rc.md)
+- [x] **P6.7rc · Publish and verify the M6 release candidate** — [v1.0.0-rc.2](https://github.com/backbricks/backbricks/releases/tag/v1.0.0-rc.2) · [Release checklist](docs/releases/m6-rc.md)
   - Verified [CI](https://github.com/backbricks/backbricks/actions/runs/52681564234), [Scenario C and image publication](https://github.com/backbricks/backbricks/actions/runs/52682821627), [image provenance](https://github.com/backbricks/backbricks/attestations/88741719), release checksums and [clean npm installs with integrity, signatures and provenance](https://github.com/backbricks/backbricks/actions/runs/52683599261). A local Forms smoke test with a cached image passed health, readiness and dashboard checks.
   - The [GHCR package](https://github.com/orgs/backbricks/packages/container/package/backbricks) is public. An anonymous request for the release manifest returned HTTP 200 on 2026-12-30.
-  - Open: a clean Docker-only deployment of the published Compose bundle, including its image pull.
+  - The published Compose bundle passed a [clean Docker-only installation](docs/progress/phase-6.md#p67rc--clean-installation-on-2026-12-30) on 2026-12-30.
 - [ ] **P6.7b · Verify approved publication (deferred)** (depends on product docs/UI, P6.7a, P6.8, P6.9f, Q2, Q29) — Validate signed release tag, GHCR image and clean npm installs with provenance when publication is authorized.
 - [x] **P6.8 · Scenario C in CI (6 h)** (depends on P6.1–P6.5) — From an empty runner, follow the README to set up Compose and verify Forms, Uploads and Reviews. Prove Forms-only and unscanned Uploads-only with the minimal service sets.
 - [x] **P6.9a · Read submissions and files (6 h)** (depends on P6.0a) — List/show form entries and list/download private attachments through explicitly granted existing routes. Use structured output and stream downloads to a user-selected destination. Test denied grant, foreign project, expiry and download audit.

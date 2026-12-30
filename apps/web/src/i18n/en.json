@@ -178,7 +178,8 @@
     "member": "Member"
   },
   "members": {
-    "total": "{{count}} team members",
+    "total_one": "{{count}} team member",
+    "total_other": "{{count}} team members",
     "role": "Role",
     "remove": "Remove member",
     "invite": "Invite member",
@@ -239,7 +240,8 @@
     "inbox": "Inbox",
     "back": "All forms",
     "unavailable": "Forms aren't switched on for this installation.",
-    "counts": "{{total}} entries · {{unread}} unread",
+    "counts_one": "{{count}} entry · {{unread}} unread",
+    "counts_other": "{{count}} entries · {{unread}} unread",
     "status": {
       "active": "Active",
       "paused": "Paused",
@@ -265,7 +267,8 @@
       "embed": "Embed"
     },
     "entries": {
-      "summary": "{{total}} entries, {{unread}} unread, {{spam}} in the spam folder.",
+      "summary_one": "{{count}} entry, {{unread}} unread, {{spam}} in the spam folder.",
+      "summary_other": "{{count}} entries, {{unread}} unread, {{spam}} in the spam folder.",
       "received": "Received",
       "status": "Status",
       "new": "New",

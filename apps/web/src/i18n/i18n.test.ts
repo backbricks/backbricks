@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import de from './de.json';
 import en from './en.json';
-import { detectLanguage, initialLanguage, rememberLanguage } from './index.ts';
+import { detectLanguage, initI18n, initialLanguage, rememberLanguage } from './index.ts';
 
 function keys(object: object, prefix = ''): string[] {
   return Object.entries(object).flatMap(([key, value]) =>
@@ -41,4 +41,30 @@ test('an explicit language choice survives page navigation and invalid values fa
   window.localStorage.setItem('backbricks.language', 'invalid');
   expect(initialLanguage(['en-US'])).toBe('en');
   window.localStorage.clear();
+});
+
+test.each([
+  {
+    language: 'en',
+    one: ['1 entry · 1 unread', '1 entry, 1 unread, 0 in the spam folder.', '1 team member'],
+    many: ['2 entries · 1 unread', '2 entries, 1 unread, 0 in the spam folder.', '2 team members'],
+  },
+  {
+    language: 'de',
+    one: ['1 Eintrag · 1 ungelesen', '1 Eintrag, 1 ungelesen, 0 im Spam-Ordner.', '1 Teammitglied'],
+    many: [
+      '2 Einträge · 1 ungelesen',
+      '2 Einträge, 1 ungelesen, 0 im Spam-Ordner.',
+      '2 Teammitglieder',
+    ],
+  },
+] as const)('$language counts use singular and plural forms', async ({ language, one, many }) => {
+  const { t } = await initI18n(language);
+  const labels = (count: number) => [
+    t('forms.counts', { count, unread: 1 }),
+    t('forms.entries.summary', { count, unread: 1, spam: 0 }),
+    t('members.total', { count }),
+  ];
+  expect(labels(1)).toEqual([...one]);
+  expect(labels(2)).toEqual([...many]);
 });

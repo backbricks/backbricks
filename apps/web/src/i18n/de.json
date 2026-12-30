@@ -178,7 +178,8 @@
     "member": "Mitglied"
   },
   "members": {
-    "total": "{{count}} Teammitglieder",
+    "total_one": "{{count}} Teammitglied",
+    "total_other": "{{count}} Teammitglieder",
     "role": "Rolle",
     "remove": "Mitglied entfernen",
     "invite": "Mitglied einladen",
@@ -239,7 +240,8 @@
     "inbox": "Posteingang",
     "back": "Alle Formulare",
     "unavailable": "Formulare sind in dieser Installation nicht eingeschaltet.",
-    "counts": "{{total}} Einträge · {{unread}} ungelesen",
+    "counts_one": "{{count}} Eintrag · {{unread}} ungelesen",
+    "counts_other": "{{count}} Einträge · {{unread}} ungelesen",
     "status": {
       "active": "Aktiv",
       "paused": "Pausiert",
@@ -265,7 +267,8 @@
       "embed": "Einbinden"
     },
     "entries": {
-      "summary": "{{total}} Einträge, {{unread}} ungelesen, {{spam}} im Spam-Ordner.",
+      "summary_one": "{{count}} Eintrag, {{unread}} ungelesen, {{spam}} im Spam-Ordner.",
+      "summary_other": "{{count}} Einträge, {{unread}} ungelesen, {{spam}} im Spam-Ordner.",
       "received": "Eingegangen",
       "status": "Status",
       "new": "Neu",

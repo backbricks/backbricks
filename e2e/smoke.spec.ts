@@ -7,6 +7,25 @@ test('the dashboard loads', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
+test('the content security policy allows every dashboard asset', async ({ page }) => {
+  const blocked: string[] = [];
+  page.on('console', (message) => {
+    if (message.text().includes('Content Security Policy')) blocked.push(message.text());
+  });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  // Load every font subset, including the ones this page has no characters for.
+  const fonts = await page.evaluate<{ total: number; rejected: number }>(`
+    Promise.allSettled([...document.fonts].map((font) => font.load())).then((results) => ({
+      total: results.length,
+      rejected: results.filter((result) => result.status === 'rejected').length,
+    }))
+  `);
+  expect(fonts.total).toBeGreaterThan(0);
+  expect(fonts.rejected).toBe(0);
+  expect(blocked).toEqual([]);
+});
+
 test('a deep link loads the dashboard (SPA fallback)', async ({ page }) => {
   await page.goto('/projects/prj_123/settings');
   await expect(page).toHaveTitle('Backbricks');

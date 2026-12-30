@@ -50,4 +50,15 @@ The release worktree starts at `aedc204` on `origin/main`. [PR #33](https://gith
 - The extracted archive generated settings using the local candidate image. A second run preserved them. A fresh Forms deployment started with Docker Compose, accepted first-owner setup and returned a healthy readiness response.
 - Hosted release jobs, GHCR attestation verification, public npm provenance and a clean install from the published downloads remain open. See the [release checklist](../releases/m6-rc.md).
 
+### P6.7rc · Clean installation on 2026-12-30
+
+A new Hetzner CX23 (Ubuntu 24.04, amd64, 2 vCPU, 4 GB, no swap) had only Docker 29.10.2 and Compose 5.8.1 installed. The installation used the public `v1.0.0-rc.2` release and its runbook, without a source checkout, registry login or cached image. The server was deleted afterward.
+
+- The bundle checksum matched. The anonymous image pull returned the published digest `sha256:da6c7c90…`. All services started in 32 seconds with Forms, Uploads, Reviews and ClamAV. Caddy obtained a Let's Encrypt certificate and only ports 22, 80 and 443 were reachable.
+- First-owner setup succeeded once and refused a second run. The npm CLI signed in, created the organization, project and keys, and completed `init`, `validate`, `diff`, `push` and `doctor`.
+- A Chromium page using the npm SDK submitted a form with a 2 MB PDF. The downloaded file was byte-identical. A fake PDF was rejected and a PDF containing the EICAR test string was quarantined. A review appeared publicly only after approval and publication.
+- A foreign origin and a secret key sent from a website returned 403. A missing key returned 401 and an unknown project returned 404.
+- The documented backup restored the entry, file bytes, review and dashboard session after the PostgreSQL and Garage volumes were deleted. The services recovered after a server reboot. Memory use peaked at 2.6 GB.
+- Email delivery, sustained load and arm64 were not tested. The run found a dashboard font blocked by the Content-Security-Policy, missing memory requirements, vague JSON usage errors in the CLI and incorrect singular labels. The fixes ship with the next candidate.
+
 Before stable 1.0, finish the docs and dashboard UI review, close Q2 and Q29, finish the legacy source SPDX annotation pass, and rerun the release checks. Stable publication is tracked as P6.7b.

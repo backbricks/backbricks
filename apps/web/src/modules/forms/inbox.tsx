@@ -77,7 +77,7 @@ function FormRow({ form }: { form: FormInstance }) {
         </Link>
         <p className="text-sm text-muted-foreground">
           {summary.data
-            ? t('forms.counts', { total: summary.data.total, unread: summary.data.unread })
+            ? t('forms.counts', { count: summary.data.total, unread: summary.data.unread })
             : t('common.loading')}
         </p>
       </div>

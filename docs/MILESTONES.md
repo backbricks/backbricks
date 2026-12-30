@@ -32,7 +32,7 @@ Merged in [PR #20](https://github.com/backbricks/backbricks/pull/20). Config-as-
 
 ### M6 · Open Source 1.0 → `v1.0.0`
 
-**Status** — The [P6 implementation](progress/phase-6.md) is merged, including a green Scenario C run for production recovery and upgrades. The [1.0.0-rc.2 release candidate](https://github.com/backbricks/backbricks/releases/tag/v1.0.0-rc.2) combines Forms, Uploads and Reviews. P6.7rc remains open until a fresh Docker-only deployment passes. Stable 1.0 also requires the product documentation and dashboard UI review. [Open release decisions](../OPEN_QUESTIONS.md)
+**Status** — The [P6 implementation](progress/phase-6.md) is merged, including a green Scenario C run for production recovery and upgrades. The [1.0.0-rc.2 release candidate](https://github.com/backbricks/backbricks/releases/tag/v1.0.0-rc.2) combines Forms, Uploads and Reviews. The published bundle passed a [clean Docker-only installation](progress/phase-6.md#p67rc--clean-installation-on-2026-12-30). Stable 1.0 also requires the product documentation and dashboard UI review. [Open release decisions](../OPEN_QUESTIONS.md)
 
 **Exit criteria**
 
