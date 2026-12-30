@@ -14,9 +14,9 @@ See [milestones](docs/MILESTONES.md) for the current source and release status. 
 
 ## Try the release candidate
 
-[Backbricks 1.0.0-rc.2](https://github.com/backbricks/backbricks/releases/tag/v1.0.0-rc.2) is a release candidate for Linux amd64. It includes Forms, private Uploads and Reviews. Use a test deployment before upgrading a live site.
+[Backbricks 1.0.0-rc.3](https://github.com/backbricks/backbricks/releases/tag/v1.0.0-rc.3) is a release candidate for Linux amd64. It includes Forms, private Uploads and Reviews. Use a test deployment before upgrading a live site.
 
-Download `backbricks-compose-1.0.0-rc.2.tar.gz` and `SHA256SUMS` from the release. Verify the archive using the release instructions, extract it and follow the [Compose runbook](deploy/compose/README.md).
+Download `backbricks-compose-1.0.0-rc.3.tar.gz` and `SHA256SUMS` from the release. Verify the archive using the release instructions, extract it and follow the [Compose runbook](deploy/compose/README.md).
 
 Install the SDK and CLI from your website project with Node.js 20 or newer. The `next` tag follows the latest release candidate.
 

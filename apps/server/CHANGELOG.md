@@ -1,5 +1,13 @@
 # @backbricks/server
 
+## 1.0.0-rc.3
+
+### Patch Changes
+
+- [#43](https://github.com/backbricks/backbricks/pull/43) [`6fef116`](https://github.com/backbricks/backbricks/commit/6fef1164b755b43e17bac84c377f099b5e535831) Thanks [@nolliebigspin](https://github.com/nolliebigspin)! - Load every dashboard font under the Content-Security-Policy, use singular labels for one entry or team member, and name the rejected option or command in CLI errors with `--json`. The self-hosting guide now lists memory requirements.
+
+- [#43](https://github.com/backbricks/backbricks/pull/43) [`8b7af04`](https://github.com/backbricks/backbricks/commit/8b7af04b562e94a3776f39bb3b4289e211381cb9) Thanks [@nolliebigspin](https://github.com/nolliebigspin)! - Show the installed CLI version with `backbricks --version`. Include installation instructions, documentation, issue links and keywords in both npm packages. Check anonymous access to the server image before publishing the clients.
+
 ## 1.0.0-rc.2
 
 ### Patch Changes
